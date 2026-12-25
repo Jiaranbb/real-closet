@@ -40,11 +40,10 @@ canvas,
   pointer-events: none;
 }
 #scene {
-  background: #946543 url("./assets/backing.webp") center/cover no-repeat;
+  background: #946543 url("./assets/women/backing.webp") center/cover no-repeat;
 }
 canvas {
-  filter: drop-shadow(0 1.25cqw 1.198cqw rgba(38, 18, 6, 0.5))
-    drop-shadow(0 0.26cqw 0.417cqw rgba(42, 20, 8, 0.25));
+  filter: drop-shadow(0 14px 18px rgba(38, 18, 6, 0.34)) drop-shadow(0 3px 5px rgba(42, 20, 8, 0.2));
 }
 .sr {
   position: absolute;

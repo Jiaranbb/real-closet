@@ -1,67 +1,54 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { garments } from "../src/garments.js";
-import { layoutFor, hitTest } from "../src/layout.js";
-import { createPieces, update, drawList } from "../src/motion.js";
-import { scale } from "../src/math.js";
+import { createPieces, hitTest, update, drawList } from "../src/women/rack.js";
+import { atlasFiles } from "../src/women/geometry.js";
 
-const layout = layoutFor(garments);
-const asset = (name) => readFileSync(new URL("../assets/" + name, import.meta.url));
+function advance(rack, index, steps = 360) {
+  for (let i = 0; i < steps; i++) update(rack, index, 1 / 120);
+}
 
-test("each hanging piece has a contour and both texture views", () => {
-  const contours = JSON.parse(asset("contours.json"));
-  assert.equal(layout.length, 12);
-  assert.equal(contours.length, layout.length);
-  assert.equal(new Set(layout.map((g) => g.asset)).size, layout.length);
-  for (const [i, g] of layout.entries()) {
-    assert.ok(contours[i].some((loop) => loop.length >= 3));
-    for (const prefix of ["", "side_"])
-      assert.equal(asset(prefix + g.asset + ".webp").toString("ascii", 8, 12), "WEBP");
+test("the front atlas, side layers, cabinet and preview are bundled", () => {
+  for (const name of [...atlasFiles, "backing", "preview"]) {
+    const file = readFileSync(new URL("../assets/women/" + name + ".webp", import.meta.url));
+    assert.equal(file.toString("ascii", 8, 12), "WEBP");
   }
 });
 
-test("opening any garment keeps hooks ordered, with the selected panel facing forward", () => {
-  for (const [active, g] of layout.entries()) {
-    const [x, yaw] = g.poses[active];
-    assert.equal(yaw, 0);
-    assert.ok(x - g.half * g.frontScale >= 0 && x + g.half * g.frontScale <= 960);
-    let previous = 0;
-    for (const p of layout) {
-      const [hook] = p.poses[active];
-      assert.ok(hook > previous && hook < 960);
-      previous = hook;
-    }
-  }
-});
-
-test("resting hook targets stay stable and blank space clears the rack", () => {
-  layout.forEach((g, i) => assert.equal(hitTest(layout, g.hook, 340), i));
-  assert.equal(hitTest(layout, 398, 340), 4);
-  assert.equal(hitTest(layout, 398, 90), -1);
-  assert.equal(hitTest(layout, 831, 575), -1);
-  assert.equal(
-    hitTest(layout, 398, 340, (i) => i === 3),
-    3,
+test("the nine resting positions target the garments in display order", () => {
+  const rack = createPieces();
+  assert.deepEqual(
+    rack.map((p) => p.home),
+    [111, 178, 240, 299, 347, 399, 450, 510, 584],
   );
+  rack.forEach((p, i) => assert.equal(hitTest(rack, p.home, 225), i));
+  assert.equal(hitTest(rack, 347, 38), -1);
+  assert.equal(hitTest(rack, 580, 450), -1);
 });
 
-test("a rapid sweep ends on the leather jacket, sways, settles and resets", () => {
-  const pieces = createPieces(layout);
-  function advance(index, steps) {
-    for (let i = 0; i < steps; i++) update(pieces, index, 1 / 120);
+test("each garment can turn forward and its neighbours keep their order", () => {
+  const rack = createPieces();
+  for (const p of rack) {
+    advance(rack, p.i);
+    assert.ok(Math.abs(p.open - 1) < 0.001);
+    assert.equal(hitTest(rack, p.x, 239), p.i);
+    const list = drawList(rack);
+    assert.equal(list.length, 9);
+    assert.equal(list.at(-1)[0], p.i);
+    assert.ok(list.flat().every(Number.isFinite));
+    for (let j = 1; j < rack.length; j++) assert.ok(rack[j].x > rack[j - 1].x);
   }
-  for (let i = 0; i < 4; i++) advance(i, 6);
-  advance(4, 24);
-  assert.ok(Math.abs(pieces[4].sway) > 0.001);
-  advance(4, 330);
-  assert.ok(Math.abs(pieces[4].sway) < 0.001);
-  assert.ok(Math.abs(pieces[4].open - 1) < 0.001);
-  assert.equal(drawList(pieces, layout).at(-1)[0], 4);
-  advance(-1, 360);
-  for (const [i, p] of pieces.entries()) {
-    assert.ok(Math.abs(p.x - layout[i].hook * scale) < 0.001);
+});
+
+test("reversing a sweep makes the fabric sway, then all hooks return to rest", () => {
+  const rack = createPieces();
+  for (const i of [0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6]) advance(rack, i, 8);
+  advance(rack, 5, 22);
+  assert.ok(rack.some((p) => Math.abs(p.sway) > 0.001));
+  advance(rack, -1);
+  for (const p of rack) {
+    assert.ok(Math.abs(p.sway) < 0.001);
+    assert.ok(Math.abs(p.x - p.home) < 0.001);
     assert.ok(Math.abs(p.open) < 0.001);
   }
-  assert.equal(drawList(pieces, layout).length, 12);
 });

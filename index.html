@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#21150e" />
-    <title>Wardrobe Rack · Interactive WebGL 2 demo</title>
+    <title>Wardrobe Rack · Women</title>
     <meta
       name="description"
-      content="Explore twelve garments on a walnut wardrobe rail. Hover, swipe or use the arrow keys to turn each piece."
+      content="Explore nine garments in a light oak wardrobe. Hover, swipe or use the arrow keys to turn each piece."
     />
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./style.css?v=2" />
   </head>
   <body>
     <main
@@ -23,8 +23,8 @@
     >
       <img
         id="preview"
-        src="./assets/preview.webp"
-        alt="Twelve garments on a brass rail in a walnut wardrobe"
+        src="./assets/women/preview.webp"
+        alt="Nine garments on a brass rail in a light oak wardrobe"
         width="1440"
         height="1080"
       />
@@ -36,9 +36,15 @@
         press Escape to reset.</span
       >
       <output class="sr" aria-live="polite"></output>
-      <noscript><style>#status {display: none}</style>Enable JavaScript for the interactive rack.</noscript>
+      <noscript
+        ><style>
+          #status {
+            display: none;
+          }</style
+        >Enable JavaScript for the interactive rack.</noscript
+      >
     </main>
     <p id="status" role="status">Loading wardrobe…</p>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/main.js?v=2"></script>
   </body>
 </html>
