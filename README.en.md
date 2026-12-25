@@ -20,7 +20,7 @@ Send this to your agent.
 
 The installable skill lives in [`skills/real-closet`](skills/real-closet). Send one photo per garment. **We recommend nine or fewer** so each piece has room to stand out. There is no item limit. All garments hang on one rail in the order you provide them.
 
-If your agent requires a restart after installation, reopen it and ask it to use real-closet. You can also [download the skill ZIP](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.5.0/real-closet.zip), unzip it and give your agent the entire `real-closet` folder.
+If your agent requires a restart after installation, reopen it and ask it to use real-closet. You can also [download the skill ZIP](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.5.1/real-closet.zip), unzip it and give your agent the entire `real-closet` folder.
 
 - **Codex and Antigravity** with reference-image editing can work from one photo per item. Your agent uses the [image prompts](skills/real-closet/references/image-prompts.md) to create front and angled hanging views of each garment.
 - **Other agents and hosts without reference editing** will ask for individual front-facing flat lays, preferably transparent PNGs. This simplified version simulates the side view from a single image.
@@ -63,4 +63,6 @@ Run `node --test` with Node.js 20+ to check assets, hit testing, layout and moti
 
 ## License
 
-[MIT](LICENSE) for code. See the [demo terms](assets/NOTICE.md) for textures and video.
+The code uses the [MIT License](LICENSE). All copies or substantial portions of the software must retain the copyright and permission notices, including the credit to **Jiaran** as the original author. The skill embeds these notices at the start of each generated HTML file.
+
+See the [demo terms](assets/NOTICE.md) for textures and video.

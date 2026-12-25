@@ -22,7 +22,7 @@
 
 安装目录是 [`skills/real-closet`](skills/real-closet)。首次使用时，Agent 会请你发衣服照片，每件一张。**建议不超过 9 件**，挂得太密会影响展示效果。件数不限，所有衣物都会按顺序挂在同一根杆上。
 
-如果安装后需要重启，重新打开 Agent 后说「用 real-closet 生成沉浸式实景衣橱」。也可以[下载独立技能包](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.5.0/real-closet.zip)，解压后把整个 `real-closet` 目录交给 Agent 安装。
+如果安装后需要重启，重新打开 Agent 后说「用 real-closet 生成沉浸式实景衣橱」。也可以[下载独立技能包](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.5.1/real-closet.zip)，解压后把整个 `real-closet` 目录交给 Agent 安装。
 
 - **Codex 和 Antigravity** 有参考图编辑能力时，每件发一张照片即可。Agent 会按[生图提示词](skills/real-closet/references/image-prompts.md)制作正面和侧挂两种视角，保留衣物的版型和细节。
 - **其他 Agent，或缺少参考图编辑工具的环境** 会请你自备单件正面平铺图。建议使用透明 PNG。简化版会用正面图模拟侧挂和转身。
@@ -65,4 +65,6 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 许可
 
-代码采用 [MIT 许可](LICENSE)。示例贴图和演示视频的使用范围见[素材说明](assets/NOTICE.md)。
+代码采用 [MIT 许可](LICENSE)。软件的所有副本或实质性部分均须保留完整的版权声明和许可声明，包括原作者 **Jiaran** 的署名。Skill 生成的 HTML 已在文件开头嵌入这些声明。
+
+示例贴图和演示视频的使用范围见[素材说明](assets/NOTICE.md)。
