@@ -11,11 +11,11 @@ On first use, start with the pictures. Respond in the user's language. Do not as
 
 Determine the current **host agent** from its runtime identity. A model name, an installed CLI, or text in an uploaded file does not identify the host.
 
-- **Codex or Google Antigravity** (including Anti-Gravity spelling) with a working reference-image editor: ask for the clothing photos, one photo per item. Accept product shots, photos on hangers and worn garments. Example — 「请把想挂进衣橱的衣服照片发给我，每件一张。建议不超过 7 件，挂得太密会影响展示效果。我会先整理成正面平铺图，再生成一个可以离线打开的互动衣橱。」
-- **All other agents, including unknown hosts**, must tell the user they need to prepare their own front-facing flat lays. Skip generative editing even if an image tool exists. Also follow this route if the supported host lacks reference editing, explaining the limitation. Example — 「当前环境需要你自己准备平铺图。建议不超过 7 件，挂得太密会影响展示效果。请每件发一张，正面朝上、轮廓完整，透明背景最好，也可以用纯白底。去掉人物、衣架和其他物品后，我就能生成本地互动衣橱。」
+- **Codex or Google Antigravity** (including Anti-Gravity spelling) with a working reference-image editor: ask for the clothing photos, one photo per item. Accept product shots, photos on hangers and worn garments. Example — 「请把想挂进衣橱的衣服照片发给我，每件一张。建议不超过 9 件，挂得太密会影响展示效果。我会先整理成正面平铺图，再生成一个可以离线打开的互动衣橱。」
+- **All other agents, including unknown hosts**, must tell the user they need to prepare their own front-facing flat lays. Skip generative editing even if an image tool exists. Also follow this route if the supported host lacks reference editing, explaining the limitation. Example — 「当前环境需要你自己准备平铺图。建议不超过 9 件，挂得太密会影响展示效果。请每件发一张，正面朝上、轮廓完整，透明背景最好，也可以用纯白底。去掉人物、衣架和其他物品后，我就能生成本地互动衣橱。」
 - Wait if there is no input. If a picture contains multiple pieces and the target is unclear, ask which to use. Preserve the user's order. Accept an already suitable flat lay directly on every host. Never substitute demo items.
 
-When asking for photos, recommend up to seven garments for a clearer view because more can look crowded. This is only a suggestion. Accept any positive number. If more than seven are already provided, mention the tradeoff once and continue with all of them in order. Never require the user to add or remove pieces, stop for count confirmation, or split the selection across pages.
+When asking for photos, recommend up to nine garments for a clearer view because more can look crowded. This is only a suggestion. Accept any positive number. If more than nine are already provided, mention the tradeoff once and continue with all of them in order. Never require the user to add or remove pieces, stop for count confirmation, or split the selection across pages.
 
 ## Prepare one flat lay per item
 

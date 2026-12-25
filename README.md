@@ -20,9 +20,9 @@
 
 > 帮我安装并使用 https://github.com/Jiaranbb/real-closet
 
-安装目录是 [`skills/real-closet`](skills/real-closet)。首次使用时，Agent 会请你发衣服照片，每件一张。**建议不超过 7 件**，挂得太密会影响展示效果。件数不限，所有衣物都会按顺序挂在同一根杆上。
+安装目录是 [`skills/real-closet`](skills/real-closet)。首次使用时，Agent 会请你发衣服照片，每件一张。**建议不超过 9 件**，挂得太密会影响展示效果。件数不限，所有衣物都会按顺序挂在同一根杆上。
 
-如果安装后需要重启，重新打开 Agent 后说「用 real-closet 生成沉浸式实景衣橱」。也可以[下载独立技能包](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.1.0/real-closet.zip)，解压后把整个 `real-closet` 目录交给 Agent 安装。
+如果安装后需要重启，重新打开 Agent 后说「用 real-closet 生成沉浸式实景衣橱」。也可以[下载独立技能包](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.1.1/real-closet.zip)，解压后把整个 `real-closet` 目录交给 Agent 安装。
 
 - **Codex 和 Antigravity** 有参考图编辑能力时，发每件衣服的照片即可。Agent 会先去掉人物、衣架和背景，整理成正面平铺图。
 - **其他 Agent，或缺少参考图编辑工具的环境** 会提示你自己提供平铺图。每张一件，推荐透明 PNG，深色衣物也可用纯白底 JPEG 或 WebP。

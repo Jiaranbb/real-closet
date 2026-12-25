@@ -18,9 +18,9 @@ Send this to your agent.
 
 > Install and use https://github.com/Jiaranbb/real-closet
 
-The installable skill lives in [`skills/real-closet`](skills/real-closet). Send one photo per garment. **We recommend seven or fewer** so each piece has room to stand out. There is no item limit. All garments hang on one rail in the order you provide them.
+The installable skill lives in [`skills/real-closet`](skills/real-closet). Send one photo per garment. **We recommend nine or fewer** so each piece has room to stand out. There is no item limit. All garments hang on one rail in the order you provide them.
 
-If your agent requires a restart after installation, reopen it and ask it to use real-closet. You can also [download the skill ZIP](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.1.0/real-closet.zip), unzip it and give your agent the entire `real-closet` folder.
+If your agent requires a restart after installation, reopen it and ask it to use real-closet. You can also [download the skill ZIP](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.1.1/real-closet.zip), unzip it and give your agent the entire `real-closet` folder.
 
 - **Codex and Antigravity** with reference-image editing can take one photo per item and prepare a front-facing flat lay, removing people, hangers and backgrounds.
 - **Other agents and hosts without reference editing** will ask you for ready-made flat lays. Transparent PNG works best. A white background also works for dark items in JPEG or WebP.

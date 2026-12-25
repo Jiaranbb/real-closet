@@ -21,7 +21,7 @@ test("an isolated skill builds a portable file without exposing local paths", (t
     });
   const seven = [input, "--clip", input, input, input, input, input, "--clip", input];
   assert.notEqual(run(output).status, 0);
-  for (const n of [1, 6, 8, 14]) {
+  for (const n of [1, 6, 8, 9, 10, 14]) {
     const path = join(dir, n + ".html");
     const build = run(path, ...Array(n).fill(input));
     assert.equal(build.status, 0, build.stderr);
