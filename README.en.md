@@ -1,44 +1,106 @@
-# Real Closet · An immersive, interactive wardrobe
+# real-closet · An interactive wardrobe from your photos
 
-[![Nine garments turn and settle on a light oak wardrobe rail. Click for the HD video.](assets/demo/wardrobe.gif)](https://jiaranbb.github.io/real-closet/assets/demo/wardrobe.mp4)
+[![AI Skill](https://img.shields.io/badge/AI-Skill-111111?style=flat-square)](skills/real-closet/SKILL.md)
+[![Offline HTML](https://img.shields.io/badge/HTML-Offline-A65D32?style=flat-square)](https://jiaranbb.github.io/real-closet/)
+[![Codex](https://img.shields.io/badge/Codex-Supported-222222?style=flat-square)](#what-you-need)
+[![Antigravity](https://img.shields.io/badge/Antigravity-Supported-6B5B95?style=flat-square)](#what-you-need)
+![WeChat](https://img.shields.io/badge/WeChat-evadebot-07C160?style=flat-square&logo=wechat&logoColor=white)
+[![X](https://img.shields.io/badge/X-%40_jiaran-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/_jiaran)
+[![GitHub](https://img.shields.io/badge/GitHub-Jiaranbb-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Jiaranbb)
 
-**[Try the demo](https://jiaranbb.github.io/real-closet/)** · [Watch the HD video](https://jiaranbb.github.io/real-closet/assets/demo/wardrobe.mp4) · [中文](README.md)
+[中文](README.md) · **[Try the wardrobe](https://jiaranbb.github.io/real-closet/)** · [Quick start](#quick-start) · [HD video](https://jiaranbb.github.io/real-closet/assets/demo/wardrobe.mp4) · [Issues](https://github.com/Jiaranbb/real-closet/issues) · [Contact](SUPPORT.md#support)
 
-Move from the pleated skirt to the white shirt, then pause on the camel coat. The hangers slide apart, the garment turns towards you, and its hem sways gently before settling.
+**Send one photo per garment and browse your own clothes on a wooden rail.** With the `real-closet` AI skill, your agent hangs the pieces in your chosen order and gives you one HTML file you can open offline.
 
-This standalone demo recreates the women's wardrobe from [嗷嗷衣橱](https://github.com/Jiaranbb/ootd) in JavaScript and WebGL 2. All nine garments and their textures are included. No build step, account or API key is required.
+[![Browse nine garments in the oak wardrobe. Click for the HD video.](assets/demo/wardrobe.gif)](https://jiaranbb.github.io/real-closet/assets/demo/wardrobe.mp4)
 
-- **Mouse** — Hover over a garment to open it. Move away to reset.
-- **Touch** — Tap or drag. Lift to keep a garment open. Tap empty space to reset.
-- **Keyboard** — Tab to the rack, then use ← / → or Home / End to browse. Press Escape to reset.
+Glide from the pleated skirt to the white shirt, then pause on the camel coat. The hangers slide apart, the coat turns toward you and the hem sways before settling.
+
+## Quick start
+
+Copy this into Codex, Antigravity or another agent that supports skills.
+
+```text
+Install and use the real-closet skill from https://github.com/Jiaranbb/real-closet to turn my clothing photos into an interactive wardrobe I can browse offline.
+```
+
+1. **Send your photos.** Send one per item in the order you want them hung. Start with **nine or fewer** so you can see each piece clearly. There’s no item limit.
+2. **Let your agent build the wardrobe.** It prepares the artwork, adjusts the proportions and reviews each garment before sending you a local file link.
+3. **Double-click `wardrobe.html`.** Hover or swipe to browse. Click the title on the top wooden panel to rename your wardrobe.
+
+If the agent needs a restart, reopen it and ask it to use real-closet to make your wardrobe.
+
+<details>
+<summary>More ways to install · ZIP, Skills CLI and the Codex installer</summary>
+
+[Download the latest skill](https://github.com/Jiaranbb/real-closet/releases/latest/download/real-closet.zip), unzip it and give your agent the entire `real-closet` folder. In this repository the skill lives in [skills/real-closet](skills/real-closet).
+
+With the [Skills CLI](https://github.com/vercel-labs/skills), run
+
+```sh
+npx skills add Jiaranbb/real-closet --skill real-closet
+```
+
+If Codex is installed in its default location, you can also run
+
+```sh
+python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo Jiaranbb/real-closet --path skills/real-closet
+```
+
+</details>
 
 ## Hang your own clothes
 
-Send this to your agent.
+| Occasion | Try asking your agent |
+| --- | --- |
+| Seasonal reset | Hang my fall clothes on one rail. Put skirts first, then shirts, knits and jackets. |
+| Packing a bag | Hang everything I’m packing in upload order. Keep the prints and collar details from my photos. |
+| New collection | Make a browsable spring collection from these product photos. Check the collars, buttons and prints against the originals. |
 
-> Install and use https://github.com/Jiaranbb/real-closet
+## What you need
 
-The installable skill lives in [`skills/real-closet`](skills/real-closet). Send one photo per garment. **We recommend nine or fewer** so each piece has room to stand out. There is no item limit. All garments hang on one rail in the order you provide them.
+| Your setup | What to send | What you’ll see |
+| --- | --- | --- |
+| Codex or Antigravity with reference-image editing | One clear photo per item, worn, laid flat, hanging or in a product shot | Your agent creates front and angled views using its image tool |
+| Other agents or no reference editor | A full front flat lay of each item, preferably a transparent PNG | The page simulates a turn from one image, with less detail in profile |
+| Just browsing | [Open the demo](https://jiaranbb.github.io/real-closet/) | No installation or photos required |
 
-If your agent requires a restart after installation, reopen it and ask it to use real-closet. You can also [download the skill ZIP](https://github.com/Jiaranbb/real-closet/releases/download/skill-v3.1.0/real-closet.zip), unzip it and give your agent the entire `real-closet` folder.
+Your agent needs local file access and Node.js 20 or later to build the page. No extra packages are required. You only need a browser to open the finished file. The wardrobe displays at up to 1024 × 768 pixels and scales down on smaller screens.
 
-- **Codex and Antigravity** with reference-image editing can work from one photo per item. Your agent uses the [image prompts](skills/real-closet/references/image-prompts.md) to create front and angled hanging views of each garment.
-- **Other agents and hosts without reference editing** will ask for individual front-facing flat lays, preferably transparent PNGs. This simplified version simulates the side view from a single image.
-- **Double-click the resulting `wardrobe.html`** to browse offline with a mouse, swipes or arrow keys. Press Esc to close the selected item.
+## Highlights
 
-The page estimates proportions from shoulders, cuffs, hems and side profiles, then compares outerwear with lighter layers. You don’t need to enter measurements. The estimates are for display and cannot determine clothing sizes.
+- **🪵 A hanger for each garment.** Shirts, knits and dresses sit on wooden hangers. Trousers and skirts hang from clips. In paired views the pieces face inward.
+- **📐 Automatic proportions.** The page estimates scale from shoulders, hems, sleeves and side profiles, then compares outerwear with lighter layers.
+- **🔎 Item-by-item review.** The builder checks transparency and the gap between views. Your agent follows a [checklist](skills/real-closet/references/quality-check.md) to compare garments with their photos and check motion, the title and credits. Failed or skipped checks require a reason.
+- **📁 One offline file.** Images and interactions travel together in the HTML. The review notes stay in a separate local file.
 
-The builder checks transparency, silhouettes and spacing in two-view PNGs. Before delivery, the agent uses a [local checklist](skills/real-closet/references/quality-check.md) to compare each piece with its photo, review proportions and motion, and check the title, credits and controls. The agent records a reason for any skipped check. The checklist stays separate from the HTML.
+## FAQ
 
-The demo and generated pages display the wardrobe at up to 1024 × 768 pixels and scale it down on smaller screens. Click the frosted title at the top to rename the wardrobe. Press Enter to save or Escape to cancel. Save an empty name to restore the preset. Edits stay in your browser. To share a custom name, ask your agent to include it with `--title` when generating the file.
+**How do I browse?**
 
-The light gray watermark inside the wardrobe links to [Jiaran’s other projects](https://c.aoao.ai/) and the [Real Closet source code](https://github.com/Jiaranbb/real-closet).
+Hover to open a piece and move away to close it. On a touchscreen, tap or swipe, lift to keep a piece open and tap empty space to reset. With a keyboard, Tab to the rack, use ← and → to browse, Home and End to jump to the first or last piece, and Escape to reset.
 
-The [skill](skills/real-closet/SKILL.md) needs Node.js 20+ and no packages. Your agent's image tools handle photo editing. The builder and webpage run locally. Sharing the HTML also shares the embedded garment images.
+**Why might my wardrobe look different from the demo?**
 
-The developer guide below covers the nine-piece demo with custom artwork. Your wardrobe will vary with the quality of the source photos and generated views.
+The demo uses nine custom textures from the women’s wardrobe in [嗷嗷衣橱](https://github.com/Jiaranbb/ootd). Your results depend on your photos and the generated artwork. Keep collars, cuffs and hems fully visible. Fine lettering and complex prints can vary. The proportions are visual estimates and cannot determine clothing sizes.
 
-## Run locally
+**How do I share a new title?**
+
+Click the title, press Enter to save or Escape to cancel. Save an empty name to restore the preset. Edits stay in your current browser. To share a custom title, tell your agent the name when it builds the file.
+
+**Where do my photos go?**
+
+Your agent’s image tool handles photo editing. The builder and viewer run locally. **Sharing the HTML also shares the embedded garment images and any retained metadata.** Please remove personal details before [reporting a problem](SUPPORT.md#support).
+
+## Development and releases
+
+[Skill instructions](skills/real-closet/SKILL.md) · [Image prompts](skills/real-closet/references/image-prompts.md) · [Calibration](skills/real-closet/references/calibration.md) · [Scripts](skills/real-closet/scripts) · [Release notes](https://github.com/Jiaranbb/real-closet/releases)
+
+<details>
+<summary>Run the demo locally, explore the animation or replace the artwork</summary>
+
+### Run locally
 
 ```sh
 git clone https://github.com/Jiaranbb/real-closet.git
@@ -48,20 +110,35 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [the local demo](http://127.0.0.1:8000/). A still preview remains visible without WebGL 2. Reduced motion skips the spring animation.
 
-## How it works
+### How it works
 
 - [Motion and hit testing](src/women/rack.js) use a 700 × 525 design plane with the rail at y = 83. The selected piece reserves room for its front view. Damped springs move the surrounding hangers and let the hem trail behind the shoulders.
 - [Vector hooks](skills/real-closet/assets/hooks.js) are shared by the demo and the skill. The left and right hooks face inward. The center hook rests nearly edge-on. Each tip sits behind the rail while the stem follows the wooden hanger. Adjust the front and side attachment points in [wires.js](src/women/wires.js) when changing the artwork.
 - [Geometry](src/women/geometry.js) samples alpha contours from a front atlas and models the pleats, folds and sleeve depth of each garment. Five layers and a separate coat texture form the side atlas.
 - [Rendering](src/renderer.js) blends the meshes as they turn. The [shaders](src/women/shaders.js) give front views warm overhead light. Drawing stops once the clothes settle.
 
-## Replace the artwork
+### Replace the artwork
 
 The [texture folder](assets/women) contains a three-by-three front atlas, `fronts.webp`, ordered left to right along the rail. The five layers from `01_coats.webp` to `05_trousers.webp` supply angled views. The final coat has its own texture, `side_8_coat.webp`. Replace `backing.webp` for the cabinet and `preview.webp` for the loading state.
 
 Update names and hook positions in [rack.js](src/women/rack.js) and the crop boundaries in [geometry.js](src/women/geometry.js). The mesh uses a 1122 × 1402 reference grid while the GPU samples the full-resolution atlas.
 
 Run `node --test` with Node.js 20+ to check assets, hit testing, layout and motion.
+
+</details>
+
+## Related projects
+
+- [嗷嗷衣橱](https://github.com/Jiaranbb/ootd) · Organize clothes, log outfits and try on pieces on your Mac.
+- [dreamy-photo](https://github.com/Jiaranbb/dreamy-photo) · Give photos a cinematic or slow-shutter look while preserving the subject.
+- [ecommerce-helper](https://github.com/Jiaranbb/ecommerce-helper) · Research new products and prepare product pages and social assets.
+- [report-helper](https://github.com/Jiaranbb/report-helper) · Research a topic and produce a PDF report with sources.
+
+## About the author
+
+**[Jiaran 嘉然](https://c.aoao.ai/)** · Independent developer / AI Builder
+
+WeChat official account **嘉然学习笔记** · WeChat `evadebot` · [X @_jiaran](https://x.com/_jiaran) · [More projects](https://github.com/Jiaranbb?tab=repositories) · [Support](SUPPORT.md#support)
 
 ## License
 
