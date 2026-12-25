@@ -38,6 +38,7 @@ test("an isolated skill builds a portable file without exposing local paths", (t
   assert.ok(!html.includes("<nav") && !html.includes("PageDown"));
   const js = html.match(/<script>([\s\S]+?)<\/script>/)[1];
   new Script(js);
+  assert.ok(js.includes("function wardrobeHooks("));
   assert.deepEqual(
     JSON.parse(js.match(/const items = (.+);/)[1]).map((item) => item.clip),
     [false, true, false, false, false, false, true],

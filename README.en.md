@@ -20,7 +20,7 @@ Send this to your agent.
 
 The installable skill lives in [`skills/real-closet`](skills/real-closet). Send one photo per garment. **We recommend nine or fewer** so each piece has room to stand out. There is no item limit. All garments hang on one rail in the order you provide them.
 
-If your agent requires a restart after installation, reopen it and ask it to use real-closet. You can also [download the skill ZIP](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.1.1/real-closet.zip), unzip it and give your agent the entire `real-closet` folder.
+If your agent requires a restart after installation, reopen it and ask it to use real-closet. You can also [download the skill ZIP](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.2.0/real-closet.zip), unzip it and give your agent the entire `real-closet` folder.
 
 - **Codex and Antigravity** with reference-image editing can take one photo per item and prepare a front-facing flat lay, removing people, hangers and backgrounds.
 - **Other agents and hosts without reference editing** will ask you for ready-made flat lays. Transparent PNG works best. A white background also works for dark items in JPEG or WebP.
@@ -43,6 +43,7 @@ Open [the local demo](http://127.0.0.1:8000/). A still preview remains visible w
 ## How it works
 
 - [Motion and hit testing](src/women/rack.js) use a 700 × 525 design plane with the rail at y = 83. The selected piece reserves room for its front view. Damped springs move the surrounding hangers and let the hem trail behind the shoulders.
+- [Vector hooks](skills/real-closet/assets/hooks.js) are shared by the demo and the skill. The left and right hooks face inward. The center hook rests nearly edge-on. Each tip sits behind the rail while the stem follows the wooden hanger. Adjust the front and side attachment points in [wires.js](src/women/wires.js) when changing the artwork.
 - [Geometry](src/women/geometry.js) samples alpha contours from a front atlas and models the pleats, folds and sleeve depth of each garment. Five layers and a separate coat texture form the side atlas.
 - [Rendering](src/renderer.js) blends the meshes as they turn. The [shaders](src/women/shaders.js) give front views warm overhead light. Drawing stops once the clothes settle.
 

@@ -78,24 +78,8 @@ async function prepare({ src, clip }, i, count) {
   const c = canvas.getContext("2d");
   c.scale(4, 4);
   c.translate(width / 2, 0);
-  const brass = c.createLinearGradient(-5, 0, 4, 0);
-  ["#593111", "#edba68", "#ffedb3", "#714219", "#d59f45"].forEach((v, k) =>
-    brass.addColorStop(k / 4, v),
-  );
-  // A short rear tip meets the top of the rail, the front wire curves around it.
   c.lineCap = "round";
   c.lineJoin = "round";
-  c.beginPath();
-  c.moveTo(2, 2);
-  c.bezierCurveTo(-7, 0, -7, 11, -2, 16);
-  c.quadraticCurveTo(0, 19, 0, 23);
-  c.lineTo(0, 30);
-  c.strokeStyle = "#522706";
-  c.lineWidth = 1.65;
-  c.stroke();
-  c.strokeStyle = brass;
-  c.lineWidth = 1.15;
-  c.stroke();
   const wood = c.createLinearGradient(0, 23, 0, 54);
   wood.addColorStop(0, "#ffcb82");
   wood.addColorStop(0.32, "#bb7131");
@@ -137,6 +121,7 @@ async function prepare({ src, clip }, i, count) {
   const home = 350 + step * (i - (count - 1) / 2);
   return {
     canvas,
+    socket: clip ? 26 : 24,
     i,
     width,
     height,
@@ -354,6 +339,7 @@ function fallback() {
   };
 }
 
+const paintWire = wardrobeHooks(screenCanvas, items.length);
 const renderer = makeRenderer();
 let pieces = [],
   selection = -1,
@@ -363,6 +349,14 @@ let pieces = [],
 function draw() {
   for (const p of pieces) {
     p.swing = clamp(p.sway, -0.156, 0.156);
+    paintWire(
+      p.i,
+      p.x,
+      p.open,
+      p.x - p.socket * Math.sin(p.swing),
+      78 + p.socket * Math.cos(p.swing),
+      p.pack,
+    );
     p.angle = clamp(p.yaw * (1 - p.open) * (1 + 0.22 * p.pack), -1.31, 1.31);
   }
   const depth = (p) => p.open * 10 - Math.abs(350 - p.home) / 350;

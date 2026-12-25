@@ -187,17 +187,6 @@ function sideAtlas(sources) {
     }
     if (i === 1) g.clearRect(110, 390, 170, 100);
     if (i === 2) g.clearRect(170, 250, 42, 140);
-    if (source === 2) {
-      g.lineWidth = 0.95;
-      g.strokeStyle = "#b38747";
-      g.beginPath();
-      g.moveTo(hook, 108);
-      g.bezierCurveTo(hook + 1, 97, hook - 3, 80, hook + 1, 82);
-      g.stroke();
-      g.strokeStyle = "#ffdf95";
-      g.lineWidth = 0.35;
-      g.stroke();
-    }
     g.restore();
   });
   return c;

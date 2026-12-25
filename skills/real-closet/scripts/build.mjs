@@ -47,7 +47,9 @@ async function build([flag, out, ...args]) {
   await writeFile(target, "<!--\n" + notice + "\n-->\n" + html, { flag: "wx", mode: 0o600 });
   console.log(target);
 }
-const script = await load("assets/rack.js");
+// Inline the same vector hooks as the demo, with no file:// module imports.
+const hooks = (await load("assets/hooks.js")).replace(/^export /gm, "");
+const script = hooks + "\n" + (await load("assets/rack.js"));
 build(process.argv.slice(2)).catch((err) => {
   console.error(err.message);
   process.exitCode = 1;

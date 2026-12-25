@@ -22,7 +22,7 @@
 
 安装目录是 [`skills/real-closet`](skills/real-closet)。首次使用时，Agent 会请你发衣服照片，每件一张。**建议不超过 9 件**，挂得太密会影响展示效果。件数不限，所有衣物都会按顺序挂在同一根杆上。
 
-如果安装后需要重启，重新打开 Agent 后说「用 real-closet 生成沉浸式实景衣橱」。也可以[下载独立技能包](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.1.1/real-closet.zip)，解压后把整个 `real-closet` 目录交给 Agent 安装。
+如果安装后需要重启，重新打开 Agent 后说「用 real-closet 生成沉浸式实景衣橱」。也可以[下载独立技能包](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.2.0/real-closet.zip)，解压后把整个 `real-closet` 目录交给 Agent 安装。
 
 - **Codex 和 Antigravity** 有参考图编辑能力时，发每件衣服的照片即可。Agent 会先去掉人物、衣架和背景，整理成正面平铺图。
 - **其他 Agent，或缺少参考图编辑工具的环境** 会提示你自己提供平铺图。每张一件，推荐透明 PNG，深色衣物也可用纯白底 JPEG 或 WebP。
@@ -45,6 +45,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ## 翻衣效果如何实现
 
 - [挂点与动效](src/women/rack.js)　画布的逻辑尺寸为 700 × 525，挂杆位于 y = 83。选中一件衣服后，先计算正面需要的空间，再让两侧衣架滑开。阻尼弹簧控制移动和转身，衣摆稍晚跟上。
+- [金属挂钩](skills/real-closet/assets/hooks.js)　演示和 Skill 共用矢量曲线。左侧钩口朝右，右侧朝左，中间衣架收起时接近竖直。后侧钩尖藏在杆后，前侧金属丝随木架摆动。更换贴图时，在 [wires.js](src/women/wires.js) 中校准正面和侧面的连接点。
 - [衣物网格](src/women/geometry.js)　从正面图集的透明度提取轮廓，分别模拟百褶裙的褶皱、吊带裙的柔软起伏和大衣的肩袖厚度。侧面由五组图层和独立的大衣贴图合成。
 - [绘制](src/renderer.js)与[光照](src/women/shaders.js)　转身时衔接正面和斜挂网格，按深度处理遮挡，保留柜顶暖光。衣物停稳后暂停绘制。
 

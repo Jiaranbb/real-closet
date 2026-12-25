@@ -1,6 +1,8 @@
+import { wardrobeHooks } from "../skills/real-closet/assets/hooks.js";
+import { drawWires } from "./women/wires.js";
 import { createPieces, update, drawList, hitTest } from "./women/rack.js";
-import { atlasFiles, buildAtlas } from "./women/geometry.js";
-import { setup } from "./renderer.js?v=2";
+import { atlasFiles, buildAtlas } from "./women/geometry.js?v=3";
+import { setup } from "./renderer.js?v=3";
 const stage = document.querySelector("#stage");
 const canvas = stage.querySelector("canvas");
 const scene = stage.querySelector("#scene");
@@ -13,7 +15,11 @@ let render,
   animation = 0,
   last = 0,
   elapsed = 0;
-const draw = () => render(drawList(pieces));
+const paintWire = wardrobeHooks(canvas, pieces.length);
+const draw = () => {
+  render(drawList(pieces));
+  drawWires(pieces, paintWire);
+};
 
 function resize() {
   const width = 4 * Math.ceil(Math.min(3840, stage.clientWidth * devicePixelRatio * 1.12) / 4);

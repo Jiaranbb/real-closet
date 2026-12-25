@@ -36,6 +36,6 @@ node "/path/to/real-closet/scripts/build.mjs" --out "/private/output/wardrobe.ht
   "/private/output/blouse.png" --clip "/private/output/skirt.png"
 ```
 
-Choose a fresh filename if it exists. The builder embeds the images, including any retained metadata. Keep output local and private. Do not publish, commit, or send the user's files elsewhere. The page uses the light oak cabinet, adding a hanger and a moving mesh for each picture. All supplied garments share the rail.
+Choose a fresh filename if it exists. The builder embeds the images, including any retained metadata. Keep output local and private. Do not publish, commit, or send the user's files elsewhere. The page uses the light oak cabinet, adding a hanger and a moving mesh for each picture. The built-in vector hooks face inward on both sides of the rail. All supplied garments share the rail.
 
 Open the file locally if a browser is available. Check all supplied pieces appear with clean edges, that hover or tap opens one, and that Escape resets it. Fix any visible errors before delivery. If visual verification is unavailable, say so. Return a clickable absolute link to the HTML and explain that it opens offline by double-clicking. Mention hover, swipe and arrow keys. Remind the user that sharing the HTML shares the embedded images.

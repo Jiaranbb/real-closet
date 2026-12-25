@@ -9,6 +9,7 @@ out vec2 tc;
 out float light;
 out float vf;
 out float vFront;
+out vec2 localHook;
 void main(){
   float f=extra.y;
   float yaw=orient.x+orient.y*f*f;
@@ -24,6 +25,7 @@ void main(){
   tc=uv;
   vf=f;
   vFront=orient.w;
+  localHook=coord.xy;
   light=extra.x*orient.z*(1.0-.14*abs(sin(yaw))+.08*sin(coord.x*.1+f*3.)*abs(sin(yaw)))+motion.w;
 }`;
 
@@ -33,12 +35,14 @@ in vec2 tc;
 in float light;
 in float vf;
 in float vFront;
+in vec2 localHook;
+uniform float hookCut;
 uniform sampler2D tex;
 uniform float opacity;
 out vec4 frag;
 void main(){
   vec4 col=texture(tex,tc);
-  if(col.a<.18)discard;
+  if(col.a<.18 || (localHook.y<hookCut && abs(localHook.x)<14.))discard;
   float a=smoothstep(.18,.82,col.a)*opacity;
   vec3 rgb=col.rgb*light;
   // Integrate front-facing studio garments seamlessly into the warm 3000K backlit oak wardrobe

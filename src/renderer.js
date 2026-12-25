@@ -1,4 +1,5 @@
-import { vs, fs } from "./women/shaders.js";
+import { vs, fs } from "./women/shaders.js?v=3";
+import { wireFront, wireSide } from "./women/wires.js";
 export function setup(gl, images, geometryList, count) {
   const canvas = gl.canvas;
   const program = gl.createProgram();
@@ -16,6 +17,7 @@ export function setup(gl, images, geometryList, count) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const uniform = (n) => gl.getUniformLocation(program, n);
+  const hookCut = uniform("hookCut");
   const pose = uniform("pose"),
     motion = uniform("motion"),
     orient = uniform("orient"),
@@ -73,6 +75,7 @@ export function setup(gl, images, geometryList, count) {
       gl.uniform4f(motion, sway, lag, lift, 0);
       gl.uniform4f(orient, yaw, twist, lum, side ? 0 : 1);
       gl.bindVertexArray(meshes[i].vao);
+      gl.uniform1f(hookCut, (side ? wireSide : wireFront)[i % count][1]);
       gl.uniform1f(opacity, alpha);
       gl.drawElements(gl.TRIANGLES, meshes[i].count, gl.UNSIGNED_SHORT, 0);
     }
