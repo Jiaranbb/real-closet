@@ -78,7 +78,18 @@ async function build([flag, out, ...args]) {
     throw Error("Choose an output directory outside the installed skill.");
   const notice = (await load("LICENSE")) + "\n" + (await load("assets/NOTICE.md"));
   const frame = await load("assets/frame.css");
-  const html = (await load("assets/wardrobe.html"))
+  const template = await load("assets/wardrobe.html");
+  const footer = template.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] || "";
+  const credits = new Map(
+    [...footer.matchAll(/<a\b[^>]*?\shref="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[2].trim(), m[1]]),
+  );
+  if (
+    credits.get("Jiaran") !== "https://c.aoao.ai/" ||
+    credits.get("Real Closet") !== "https://github.com/Jiaranbb/real-closet"
+  ) {
+    throw Error("Missing required Real Closet footer credit. Restore assets/wardrobe.html.");
+  }
+  const html = template
     .replace("WARDROBE_ID", randomUUID())
     .replace("/*FRAME_CSS*/", () => frame)
     .replace("CABINET_IMAGE", await image(resolve(root, "assets/backing.webp")))
@@ -92,7 +103,6 @@ const hooks = (await load("assets/hooks.js")).replace(/^export /gm, "");
 const calibration = (await load("assets/calibration.mjs")).replace(/^export /gm, "");
 const script = [
   await load("assets/title.js"),
-  await load("assets/credits.js"),
   hooks,
   calibration,
   await load("assets/sheets.js"),

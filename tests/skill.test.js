@@ -51,13 +51,20 @@ test("an isolated skill builds a portable file without exposing local paths", (t
   assert.equal(html.match(/data:image\/webp;base64,/g)?.length, 8);
   assert.ok(!html.includes("<nav") && !html.includes("PageDown"));
   const demo = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  for (const file of ["frame.css", "credits.js", "title.js"]) {
+  for (const file of ["frame.css", "title.js"]) {
     assert.ok(demo.includes("./skills/real-closet/assets/" + file));
     assert.ok(html.includes(readFileSync(join(skill, "assets", file), "utf8")));
   }
+  // The same footer must render before JavaScript runs, even when the title changes.
+  const footer = (page) => page.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/g) ?? [];
+  const credits = footer(demo);
+  assert.equal(credits.length, 1);
+  for (const page of [html, custom]) {
+    assert.deepEqual(footer(page.split("<script>")[0]), credits);
+  }
   assert.deepEqual(
-    [...html.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]),
-    ["https://c.aoao.ai/", "https://github.com/Jiaranbb/real-closet"],
+    [...credits[0].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => m.slice(1)),
+    [["https://c.aoao.ai/", "Jiaran"], ["https://github.com/Jiaranbb/real-closet", "Real Closet"]],
   );
   const js = html.match(/<script>([\s\S]+?)<\/script>/)[1];
   new Script(js);
@@ -69,6 +76,15 @@ test("an isolated skill builds a portable file without exposing local paths", (t
   assert.notEqual(run(output, ...seven).status, 0);
   assert.equal(readFileSync(output, "utf8"), html);
   assert.notEqual(run(join(skill, "unsafe.html"), ...seven).status, 0);
+  const template = join(skill, "assets/wardrobe.html");
+  const source = readFileSync(template, "utf8");
+  for (const missing of [credits[0], 'href="https://c.aoao.ai/"', ">Real Closet</a>"]) {
+    writeFileSync(template, source.replace(missing, ""));
+    const broken = run(join(dir, "missing-credit.html"), input);
+    assert.notEqual(broken.status, 0);
+    assert.match(broken.stderr, /Missing required Real Closet footer credit/);
+  }
+  writeFileSync(template, source);
   writeFileSync(input, "not an image");
   assert.notEqual(run(join(dir, "invalid.html"), ...seven).status, 0);
 });

@@ -1,4 +1,4 @@
-MIT License
+Real Closet Attribution License 1.0
 
 Copyright (c) 2026 Jiaran (Jiaranbb), original author of Real Closet
 
@@ -9,8 +9,29 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Retain this license, including the copyright notice crediting Jiaran,
+   in all copies or substantial portions of the Software.
+
+2. Keep the visible attribution watermark at the bottom of each wardrobe
+   page that uses the Software or a substantial portion of it. This applies
+   to the demo, generated HTML files and modified or embedded versions,
+   whether viewed locally or hosted online.
+
+   The watermark must credit Jiaran as the original author of Real Closet.
+   Both names must remain legible during normal use, without requiring
+   interaction, and must be clickable links to these destinations:
+
+   Jiaran       https://c.aoao.ai/
+   Real Closet  https://github.com/Jiaranbb/real-closet
+
+   You may adapt the styling and translate the surrounding text. You may
+   not remove, hide, cover, crop out or disable the watermark or either
+   link. A credit only in source code, metadata, a license file or a
+   separate page does not satisfy this condition.
+
+These conditions apply to the Software, including the code embedded in
+generated pages. They do not grant rights to or impose attribution on
+the user's own photos or other independent content.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

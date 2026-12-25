@@ -43,10 +43,15 @@ node "/path/to/real-closet/scripts/build.mjs" --out "/private/output/wardrobe.ht
   --clip "/private/output/skirt.png" "/private/output/blouse.png"
 ```
 
+### Required footer attribution
+
+Keep the [license](LICENSE) and the visible watermark at the bottom of every wardrobe, including custom titles, modified layouts, embedded pages and the flat-lay fallback. Preserve both clickable links in the footer, [Jiaran](https://c.aoao.ai/) and [Real Closet](https://github.com/Jiaranbb/real-closet). Never remove, hide, cover or crop the credit, disable the links, or replace the visible footer with a source comment. Keep the watermark on the page, off the user's photos.
+
 ## 3. Inspect and correct before delivery
 
 1. Open the generated file in a fresh local browser page with `#review` appended to the file URL if a browser is available. This shows the front and side cutouts at one common scale without overlap. Check each label against the original garment. Look for oversized inner layers, implausibly small shoulders on coats, clips floating above waistbands and cuffs that visually extend a cropped jacket. Heights are cabinet units, not centimetres.
 2. Correct mistakes without waiting for user intervention. For a mistaken category, rebuild with the appropriate cut hint. For inconsistent views or edges, regenerate only the affected sheet using the original reference. Reuse good images. Review the revised rack. After two unsuccessful correction passes report any remaining discrepancy. Never fix by distorting the width, hiding an item, or copying a sample size.
 3. Open the normal HTML in a fresh page without the fragment. Verify the count and order, inspect side silhouettes, open every item, check the hanger and hem through the turn and test Escape. If the browser reports an image number, repair that sheet. If you cannot access a browser, disclose that visual verification was skipped.
+4. Verify the footer is legible without hovering on desktop and narrow screens. Check that both links are unobstructed and have the destinations above. Inspect their link targets locally without sending the user's page or photos anywhere.
 
 Return a clickable absolute HTML link. Explain double-clicking to open offline, hover, swipe, arrow keys and Escape. Keep the files local and private. Sharing the HTML shares embedded images and any retained metadata. Never publish, commit or send the user's files elsewhere.
