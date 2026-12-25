@@ -69,9 +69,11 @@ Copy the prompt into another image generator and provide the original garment ph
 
 ## Use cases
 
-1. **Personal recap** — Pick your nine favorite pieces from the year or quarter and see them together in a realistic wardrobe.
-2. **New arrivals** — Turn seasonal picks into a browsable collection and send the page directly to customers in your private groups or chats.
-3. **Fashion storefront** — Embed the wardrobe on your shop’s website. Connect each garment to product details and a purchase option through your own store integration.
+| Use case | How to use it |
+| --- | --- |
+| **Personal recap** | Hang your nine favorite pieces from the year or quarter together to look back at your style. |
+| **New arrivals** | Turn seasonal picks into a browsable collection and share the page with customers in private messages or group chats. |
+| **Fashion storefront** | Embed the wardrobe on your site and connect it to your store so shoppers can view details and buy each item. |
 
 ## What you need
 
