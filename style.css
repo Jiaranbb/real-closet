@@ -5,7 +5,7 @@ body {
   margin: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  background: #21150e;
+  background: #f2efe9;
   display: grid;
   place-items: center;
   color: #fff5e2;
@@ -14,8 +14,7 @@ body {
     sans-serif;
 }
 #stage {
-  width: min(100vw, 400vh / 3);
-  width: min(100vw, 400dvh / 3);
+  width: 100%;
   aspect-ratio: 4 / 3;
   position: relative;
   isolation: isolate;

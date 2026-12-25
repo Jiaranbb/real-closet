@@ -516,7 +516,8 @@ function reviewSheet(rack) {
     if (p.fit.review) card.append(p.fit.review);
     grid.append(card);
   }
-  stage.hidden = true;
+  stage.closest(".closet").hidden = true;
+  document.body.style.padding = "0";
   document.body.append(panel);
 }
 

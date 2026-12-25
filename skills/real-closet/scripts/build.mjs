@@ -65,7 +65,9 @@ async function build([flag, out, ...args]) {
   if (((await realpath(dirname(target))) + sep).startsWith(root))
     throw Error("Choose an output directory outside the installed skill.");
   const notice = (await load("LICENSE")) + "\n" + (await load("assets/NOTICE.md"));
+  const frame = await load("assets/frame.css");
   const html = (await load("assets/wardrobe.html"))
+    .replace("/*FRAME_CSS*/", () => frame)
     .replace("CABINET_IMAGE", await image(resolve(root, "assets/backing.webp")))
     .replace("/*RACK_SCRIPT*/", () => "const items = " + JSON.stringify(items) + ";\n" + script);
   await writeFile(target, "<!--\n" + notice + "\n-->\n" + html, { flag: "wx", mode: 0o600 });
@@ -75,6 +77,7 @@ async function build([flag, out, ...args]) {
 const hooks = (await load("assets/hooks.js")).replace(/^export /gm, "");
 const calibration = (await load("assets/calibration.mjs")).replace(/^export /gm, "");
 const script = [
+  await load("assets/credits.js"),
   hooks,
   calibration,
   await load("assets/sheets.js"),

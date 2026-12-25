@@ -16,15 +16,14 @@
         min-height: 100vh;
         min-height: 100dvh;
         place-items: center;
-        background: #21150e;
+        background: #f2efe9;
         color: #fff6e7;
         font:
           15px system-ui,
           sans-serif;
       }
       main {
-        width: min(100vw, 133.333vh);
-        width: min(100vw, 133.333dvh);
+        width: 100%;
         aspect-ratio: 4/3;
         background: #82512d url("CABINET_IMAGE") center/cover;
         position: relative;
@@ -58,17 +57,20 @@
         white-space: normal;
         padding: 10px 20px;
       }
+      /*FRAME_CSS*/
     </style>
   </head>
   <body>
-    <main
-      tabindex="0"
-      role="group"
-      aria-label="Wardrobe. Hover, swipe or use arrow keys. Escape resets."
-    >
-      <canvas aria-hidden="true"></canvas>
-      <output></output>
-    </main>
+    <div class="closet">
+      <main
+        tabindex="0"
+        role="group"
+        aria-label="Wardrobe. Hover, swipe or use arrow keys. Escape resets."
+      >
+        <canvas aria-hidden="true"></canvas>
+        <output></output>
+      </main>
+    </div>
     <script>
       /*RACK_SCRIPT*/
     </script>

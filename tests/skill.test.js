@@ -36,6 +36,15 @@ test("an isolated skill builds a portable file without exposing local paths", (t
   assert.ok(html.includes("default-src 'none'"));
   assert.equal(html.match(/data:image\/webp;base64,/g)?.length, 8);
   assert.ok(!html.includes("<nav") && !html.includes("PageDown"));
+  const demo = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  for (const file of ["frame.css", "credits.js"]) {
+    assert.ok(demo.includes("./skills/real-closet/assets/" + file));
+    assert.ok(html.includes(readFileSync(join(skill, "assets", file), "utf8")));
+  }
+  assert.deepEqual([...html.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]), [
+    "https://c.aoao.ai/",
+    "https://github.com/Jiaranbb/real-closet",
+  ]);
   const js = html.match(/<script>([\s\S]+?)<\/script>/)[1];
   new Script(js);
   assert.ok(js.includes("function wardrobeHooks("));

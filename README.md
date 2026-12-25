@@ -22,13 +22,15 @@
 
 安装目录是 [`skills/real-closet`](skills/real-closet)。首次使用时，Agent 会请你发衣服照片，每件一张。**建议不超过 9 件**，挂得太密会影响展示效果。件数不限，所有衣物都会按顺序挂在同一根杆上。
 
-如果安装后需要重启，重新打开 Agent 后说「用 real-closet 生成沉浸式实景衣橱」。也可以[下载独立技能包](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.3.0/real-closet.zip)，解压后把整个 `real-closet` 目录交给 Agent 安装。
+如果安装后需要重启，重新打开 Agent 后说「用 real-closet 生成沉浸式实景衣橱」。也可以[下载独立技能包](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.4.0/real-closet.zip)，解压后把整个 `real-closet` 目录交给 Agent 安装。
 
 - **Codex 和 Antigravity** 有参考图编辑能力时，每件发一张照片即可。Agent 会按[生图提示词](skills/real-closet/references/image-prompts.md)制作正面和侧挂两种视角，保留衣物的版型和细节。
 - **其他 Agent，或缺少参考图编辑工具的环境** 会请你自备单件正面平铺图。建议使用透明 PNG。简化版会用正面图模拟侧挂和转身。
 - **双击生成的 `wardrobe.html`**，就能离线翻看。可以悬停、滑动或用方向键切换，按 Esc 收起。
 
 网页根据肩宽、袖口、衣摆和侧面轮廓估算展示比例，并对照上衣和外套的大小。能访问浏览器时，Agent 会在交付前检查正面和侧挂效果，必要时修正。无需填写尺寸。展示比例是视觉估算，无法用来判断实际尺码。
+
+演示与生成的网页都将衣橱画面限制在 1024 × 768 像素以内，小屏等比缩小。点击下方的 [Jiaran](https://c.aoao.ai/) 查看作者的其他项目，点击 [Real Closet](https://github.com/Jiaranbb/real-closet) 查看源码。
 
 [技能](skills/real-closet/SKILL.md)使用 Node.js 20+ 生成单个 HTML，无需安装依赖。图片编辑由当前 Agent 的工具处理。生成器和网页均在本地运行。分享 HTML 也会分享其中的衣物图片。
 

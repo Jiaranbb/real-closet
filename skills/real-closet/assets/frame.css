@@ -1,0 +1,58 @@
+body {
+  --gutter: clamp(12px, 50vh - 408px, 32px);
+  --gutter: clamp(12px, 50dvh - 408px, 32px);
+  --credits: 48px;
+  box-sizing: border-box;
+  padding: var(--gutter);
+  background: #f2efe9;
+  background: radial-gradient(ellipse at 50% 28%, #fbfaf7, #f0ede6 88%);
+}
+.closet {
+  container-type: inline-size;
+  width: min(1024px, 100vw - 2 * var(--gutter), (100vh - 2 * var(--gutter) - var(--credits)) * 4 / 3);
+  width: min(1024px, 100vw - 2 * var(--gutter), (100dvh - 2 * var(--gutter) - var(--credits)) * 4 / 3);
+}
+.closet > main {
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px #4d321015, 0 2px 4px #6746280a, 0 10px 26px -12px #684b302e;
+}
+.closet footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--credits);
+  gap: 0.4em;
+  color: #70675e;
+  font: 400 13px/1.45 system-ui, "PingFang SC", sans-serif;
+}
+.closet footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #49392a;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: #ad9b867d;
+  text-underline-offset: 3px;
+}
+.closet footer a:hover, .closet footer a:focus-visible {
+  color: #914716;
+  text-decoration-color: currentColor;
+}
+.closet footer a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+@media (max-height: 540px), (max-width: 500px) {
+  body { --gutter: 12px; --credits: 44px; }
+  .closet > main { border-radius: 12px; }
+}
+@container (max-width: 410px) {
+  .closet footer { font-size: 12px; gap: 0.3em; }
+}
+@container (max-width: 260px) {
+  .closet footer { display: block; text-align: center; text-wrap: balance; padding-top: 8px; }
+  .closet footer a { display: inline; }
+}
