@@ -1,8 +1,8 @@
-# My Closet · 女士挂衣区
+# 沉浸式实景衣橱 · Real Closet
 
-[![女士衣橱翻衣演示，点击播放高清版](assets/demo/wardrobe.gif)](https://jiaranbb.github.io/my-closet/assets/demo/wardrobe.mp4)
+[![女士衣橱翻衣演示，点击播放高清版](assets/demo/wardrobe.gif)](https://jiaranbb.github.io/real-closet/assets/demo/wardrobe.mp4)
 
-**[在线体验](https://jiaranbb.github.io/my-closet/)**　·　[高清演示 MP4](https://jiaranbb.github.io/my-closet/assets/demo/wardrobe.mp4)　·　[English](README.en.md)
+**[在线体验](https://jiaranbb.github.io/real-closet/)**　·　[高清演示 MP4](https://jiaranbb.github.io/real-closet/assets/demo/wardrobe.mp4)　·　[English](README.en.md)
 
 从百褶裙滑到白衬衫，再停在驼色大衣上。衣架沿着挂杆让出空间，选中的衣服转到正面，衣摆轻晃几下慢慢停稳。
 
@@ -18,25 +18,25 @@
 
 把这句话发给你的 Agent 即可。
 
-> 帮我安装并使用 https://github.com/Jiaranbb/my-closet
+> 帮我安装并使用 https://github.com/Jiaranbb/real-closet
 
-安装目录是 [`skills/my-closet`](skills/my-closet)。首次使用时，Agent 会请你发衣服照片，每件一张。**建议不超过 7 件**，挂得太密会影响展示效果。件数不限，所有衣物都会按顺序挂在同一根杆上。
+安装目录是 [`skills/real-closet`](skills/real-closet)。首次使用时，Agent 会请你发衣服照片，每件一张。**建议不超过 7 件**，挂得太密会影响展示效果。件数不限，所有衣物都会按顺序挂在同一根杆上。
 
-如果安装后需要重启，重新打开 Agent 后说「用 my-closet 做我的衣橱」。也可以[下载独立技能包](https://github.com/Jiaranbb/my-closet/releases/download/skill-v2.0.0/my-closet.zip)，解压后把整个 `my-closet` 目录交给 Agent 安装。
+如果安装后需要重启，重新打开 Agent 后说「用 real-closet 生成沉浸式实景衣橱」。也可以[下载独立技能包](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.1.0/real-closet.zip)，解压后把整个 `real-closet` 目录交给 Agent 安装。
 
 - **Codex 和 Antigravity** 有参考图编辑能力时，发每件衣服的照片即可。Agent 会先去掉人物、衣架和背景，整理成正面平铺图。
 - **其他 Agent，或缺少参考图编辑工具的环境** 会提示你自己提供平铺图。每张一件，推荐透明 PNG，深色衣物也可用纯白底 JPEG 或 WebP。
 - **拿到文件后**，双击打开 `wardrobe.html`，就能悬停、滑动或用方向键翻衣服。上衣配木衣架，裙裤用夹子。
 
-[技能](skills/my-closet/SKILL.md)使用 Node.js 20+ 生成单个 HTML，无需安装依赖。图片编辑由当前 Agent 的工具处理。生成器和网页均在本地运行。HTML 内含平铺图，分享文件也会分享这些图片。
+[技能](skills/real-closet/SKILL.md)使用 Node.js 20+ 生成单个 HTML，无需安装依赖。图片编辑由当前 Agent 的工具处理。生成器和网页均在本地运行。HTML 内含平铺图，分享文件也会分享这些图片。
 
 个人衣橱根据平铺图实时模拟侧挂和转身。首页的女士演示保留 9 件衣物与定制侧面贴图，下方开发说明对应这个演示。
 
 ## 在本地运行
 
 ```sh
-git clone https://github.com/Jiaranbb/my-closet.git
-cd my-closet
+git clone https://github.com/Jiaranbb/real-closet.git
+cd real-closet
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 

@@ -1,8 +1,8 @@
-# My Closet · Women's wardrobe
+# Real Closet · An immersive, interactive wardrobe
 
-[![Nine garments turn and settle on a light oak wardrobe rail. Click for the HD video.](assets/demo/wardrobe.gif)](https://jiaranbb.github.io/my-closet/assets/demo/wardrobe.mp4)
+[![Nine garments turn and settle on a light oak wardrobe rail. Click for the HD video.](assets/demo/wardrobe.gif)](https://jiaranbb.github.io/real-closet/assets/demo/wardrobe.mp4)
 
-**[Try the demo](https://jiaranbb.github.io/my-closet/)** · [Watch the HD video](https://jiaranbb.github.io/my-closet/assets/demo/wardrobe.mp4) · [中文](README.md)
+**[Try the demo](https://jiaranbb.github.io/real-closet/)** · [Watch the HD video](https://jiaranbb.github.io/real-closet/assets/demo/wardrobe.mp4) · [中文](README.md)
 
 Move from the pleated skirt to the white shirt, then pause on the camel coat. The hangers slide apart, the garment turns towards you, and its hem sways gently before settling.
 
@@ -16,25 +16,25 @@ This standalone demo recreates the women's wardrobe from [嗷嗷衣橱](https://
 
 Send this to your agent.
 
-> Install and use https://github.com/Jiaranbb/my-closet
+> Install and use https://github.com/Jiaranbb/real-closet
 
-The installable skill lives in [`skills/my-closet`](skills/my-closet). Send one photo per garment. **We recommend seven or fewer** so each piece has room to stand out. There is no item limit. All garments hang on one rail in the order you provide them.
+The installable skill lives in [`skills/real-closet`](skills/real-closet). Send one photo per garment. **We recommend seven or fewer** so each piece has room to stand out. There is no item limit. All garments hang on one rail in the order you provide them.
 
-If your agent requires a restart after installation, reopen it and ask it to use my-closet. You can also [download the skill ZIP](https://github.com/Jiaranbb/my-closet/releases/download/skill-v2.0.0/my-closet.zip), unzip it and give your agent the entire `my-closet` folder.
+If your agent requires a restart after installation, reopen it and ask it to use real-closet. You can also [download the skill ZIP](https://github.com/Jiaranbb/real-closet/releases/download/skill-v2.1.0/real-closet.zip), unzip it and give your agent the entire `real-closet` folder.
 
 - **Codex and Antigravity** with reference-image editing can take one photo per item and prepare a front-facing flat lay, removing people, hangers and backgrounds.
 - **Other agents and hosts without reference editing** will ask you for ready-made flat lays. Transparent PNG works best. A white background also works for dark items in JPEG or WebP.
 - **Double-click the resulting `wardrobe.html`** to browse offline with a mouse, swipes or arrow keys. The wardrobe uses wooden hangers for tops and clips for bottoms.
 
-The [skill](skills/my-closet/SKILL.md) needs Node.js 20+ and no packages. Your agent's image tools handle photo editing. The builder and webpage run locally. Sharing the HTML also shares the embedded flat lays.
+The [skill](skills/real-closet/SKILL.md) needs Node.js 20+ and no packages. Your agent's image tools handle photo editing. The builder and webpage run locally. Sharing the HTML also shares the embedded flat lays.
 
 Personal wardrobes turn flat lays using a curved mesh. The developer guide below covers the nine-piece demo, which comes with custom side views.
 
 ## Run locally
 
 ```sh
-git clone https://github.com/Jiaranbb/my-closet.git
-cd my-closet
+git clone https://github.com/Jiaranbb/real-closet.git
+cd real-closet
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 

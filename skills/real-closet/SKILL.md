@@ -1,9 +1,9 @@
 ---
-name: my-closet
-description: Build a private, offline interactive wardrobe from clothing photos. Use for My Closet, hanging clothes in a virtual closet, 把衣服挂进衣橱, 互动挂衣间, or generating a local wardrobe webpage from flat lays. Ask for garment photos first on Codex and Antigravity and for ready flat lays on other agents.
+name: real-closet
+description: Build a private, offline interactive wardrobe from clothing photos. Use for Real Closet, 沉浸式实景衣橱, hanging clothes in a virtual closet, 把衣服挂进衣橱, 互动挂衣间, or generating a local wardrobe webpage from flat lays. Ask for garment photos first on Codex and Antigravity and for ready flat lays on other agents.
 ---
 
-# My Closet
+# Real Closet · 沉浸式实景衣橱
 
 On first use, start with the pictures. Respond in the user's language. Do not ask for paths, technical settings, or another upload of usable images already in the conversation.
 
@@ -32,7 +32,7 @@ Compare each result to the source and check the background. Retry material error
 Use Node.js 20+ with no packages. Resolve the script relative to this SKILL.md. Run it yourself with absolute paths, quoting each path. Pass only finished flat lays. Add --clip immediately before each skirt, pair of trousers or other waistband-hung item.
 
 ```sh
-node "/path/to/my-closet/scripts/build.mjs" --out "/private/output/wardrobe.html" \
+node "/path/to/real-closet/scripts/build.mjs" --out "/private/output/wardrobe.html" \
   "/private/output/blouse.png" --clip "/private/output/skirt.png"
 ```
 

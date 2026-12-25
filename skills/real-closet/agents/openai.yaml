@@ -1,0 +1,4 @@
+interface:
+  display_name: "沉浸式实景衣橱 · Real Closet"
+  short_description: "把衣服照片挂进可以离线打开、用鼠标或手指翻看的实景衣橱"
+  default_prompt: "请用 $real-closet 把我的衣服照片做成能离线翻看的沉浸式实景衣橱。"

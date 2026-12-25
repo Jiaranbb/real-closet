@@ -9,8 +9,8 @@ import { Script } from "node:vm";
 test("an isolated skill builds a portable file without exposing local paths", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "rack test "));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const skill = join(dir, "my-closet");
-  cpSync(new URL("../skills/my-closet/", import.meta.url), skill, { recursive: true });
+  const skill = join(dir, "real-closet");
+  cpSync(new URL("../skills/real-closet/", import.meta.url), skill, { recursive: true });
   const input = join(dir, "private photo.webp"),
     output = join(dir, "closet", "wardrobe.html");
   cpSync(join(skill, "assets/backing.webp"), input);
