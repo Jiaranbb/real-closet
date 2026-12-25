@@ -12,6 +12,22 @@ This standalone demo recreates the women's wardrobe from [嗷嗷衣橱](https://
 - **Touch** — Tap or drag. Lift to keep a garment open. Tap empty space to reset.
 - **Keyboard** — Tab to the rack, then use ← / → or Home / End to browse. Press Escape to reset.
 
+## Hang your own clothes
+
+Send this to your agent.
+
+> Install and use wardrobe-rack from https://github.com/Jiaranbb/wardrobe-rack/tree/main/skills/wardrobe-rack. Ask for my clothing photos, then make a local interactive wardrobe.
+
+If your agent requires a restart after installation, reopen it and ask it to use wardrobe-rack. You can also [download the skill ZIP](https://github.com/Jiaranbb/wardrobe-rack/releases/download/skill-v1.0.0/wardrobe-rack.zip), unzip it and give your agent the entire `wardrobe-rack` folder.
+
+- **Codex and Antigravity** with reference-image editing can take one photo per item and prepare a front-facing flat lay, removing people, hangers and backgrounds.
+- **Other agents and hosts without reference editing** will ask you for ready-made flat lays. Transparent PNG works best. A white background also works for dark items in JPEG or WebP.
+- **Double-click the resulting `wardrobe.html`** to browse offline with a mouse, swipes or arrow keys. The wardrobe uses wooden hangers for tops and clips for bottoms. Each rail holds up to nine pieces, with extra rails added automatically.
+
+The [skill](skills/wardrobe-rack/SKILL.md) needs Node.js 20+ and no packages. Your agent's image tools handle photo editing. The builder and webpage run locally. Sharing the HTML also shares the embedded flat lays.
+
+Personal wardrobes turn flat lays using a curved mesh. The developer guide below covers the nine-piece demo, which comes with custom side views.
+
 ## Run locally
 
 ```sh

@@ -14,6 +14,22 @@
 | 触屏 | 轻点或滑动，松手保留展开状态 | 轻点空白处 |
 | 键盘 | Tab 聚焦后按 ← / →，Home 和 End 跳到首尾 | Esc |
 
+## 把自己的衣服挂进去
+
+把这句话发给你的 Agent 即可。
+
+> 请从 https://github.com/Jiaranbb/wardrobe-rack/tree/main/skills/wardrobe-rack 安装并立即使用 wardrobe-rack，先问我要衣服图片，再生成本地互动衣橱。
+
+如果安装后需要重启，重新打开 Agent 后说「用 wardrobe-rack 做我的衣橱」。也可以[下载独立技能包](https://github.com/Jiaranbb/wardrobe-rack/releases/download/skill-v1.0.0/wardrobe-rack.zip)，解压后把整个 `wardrobe-rack` 目录交给 Agent 安装。
+
+- **Codex 和 Antigravity** 有参考图编辑能力时，发每件衣服的照片即可。Agent 会先去掉人物、衣架和背景，整理成正面平铺图。
+- **其他 Agent，或缺少参考图编辑工具的环境** 会提示你自己提供平铺图。每张一件，推荐透明 PNG，深色衣物也可用纯白底 JPEG 或 WebP。
+- **拿到文件后**，双击打开 `wardrobe.html`，就能悬停、滑动或用方向键翻衣服。每杆最多九件，多出的自动分到下一杆。上衣配木衣架，裙裤用夹子。
+
+[技能](skills/wardrobe-rack/SKILL.md)使用 Node.js 20+ 生成单个 HTML，无需安装依赖。图片编辑由当前 Agent 的工具处理。生成器和网页均在本地运行。HTML 内含平铺图，分享文件也会分享这些图片。
+
+个人衣橱根据平铺图实时模拟侧挂和转身。下方的开发说明适用于上方使用定制侧面贴图的九件示例。
+
 ## 在本地运行
 
 ```sh
