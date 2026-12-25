@@ -2,6 +2,10 @@
 const stage = document.querySelector("main"),
   screenCanvas = stage.querySelector("canvas");
 const message = stage.querySelector("output");
+const reviewing = location.hash === "#review";
+window.addEventListener("hashchange", () => {
+  if ((location.hash === "#review") !== reviewing) location.reload();
+});
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
@@ -61,10 +65,7 @@ function isolate(image) {
   return { canvas, left, top, width: right - left + 1, height: bottom - top + 1 };
 }
 
-async function prepare({ src, clip }, i, count) {
-  const image = new Image();
-  image.src = src;
-  await image.decode();
+function flatView(image, clip) {
   const crop = isolate(image);
   const scale = Math.min((clip ? 158 : 211) / crop.width, (clip ? 325 : 306) / crop.height);
   const w = crop.width * scale,
@@ -117,14 +118,48 @@ async function prepare({ src, clip }, i, count) {
       c.restore();
     }
   }
+  const ctx = crop.canvas.getContext("2d");
+  const shape = contour(
+    ctx.getImageData(crop.left, crop.top, crop.width, crop.height).data,
+    crop.width,
+    { left: 0, top: 0, width: crop.width, height: crop.height },
+  );
+  return { canvas, width, height, pivot: width / 2, shape };
+}
+
+async function prepare({ src, clip, sheet, kind, drop }, i, count) {
+  const image = new Image();
+  image.src = src;
+  await image.decode();
+  const [front, side] = sheet ? readViews(image) : [flatView(image, clip)];
+  const { width, height } = front;
+  const apex = sheet ? 23 : clip ? 24 : 21;
+  const fit = estimate(
+    front.shape,
+    side?.shape,
+    sheet ? kind : clip ? "bottom" : "top",
+    height - apex - 2,
+    drop,
+  );
   const step = Math.min(143, 472 / Math.max(1, count - 1));
   const home = 350 + step * (i - (count - 1) / 2);
   return {
-    canvas,
-    socket: clip ? 26 : 24,
+    front,
+    side,
+    socket: sheet || clip ? 26 : 24,
+    step,
     i,
-    width,
-    height,
+    fit,
+    apex,
+    get size() {
+      return fit.height / fit.base;
+    },
+    get width() {
+      return width * this.size;
+    },
+    get height() {
+      return apex + (height - apex) * this.size;
+    },
     home,
     x: home,
     v: 0,
@@ -138,7 +173,9 @@ async function prepare({ src, clip }, i, count) {
     vs: 0,
     tail: 0,
     vh: 0,
-    yaw: (home <= 350 ? 1 : -1) * Math.acos(clamp((step + 10) / width, 0.3, count === 1 ? 0.94 : 0.78)),
+    yaw:
+      (home <= 350 ? 1 : -1) *
+      Math.acos(clamp((step + 10) / width, 0.3, count === 1 ? 0.94 : 0.78)),
   };
 }
 function spring(g, key, v, target, w, damping, h) {
@@ -175,7 +212,8 @@ function update(props, selection, dt) {
       else
         target = Math.max(
           p.home,
-          right + Math.min(39, (606 - right) / Math.max(1, props.length - 2 - selection)) * (rel - 1),
+          right +
+            Math.min(39, (606 - right) / Math.max(1, props.length - 2 - selection)) * (rel - 1),
         );
       target = clamp(target, 95, 602);
     }
@@ -231,22 +269,27 @@ function makeRenderer() {
     gl.VERTEX_SHADER,
     `#version 300 es
  layout(location=0) in vec2 uv;
- uniform vec3 geometry;
+ uniform vec4 geometry;
+ uniform float paired;
+ uniform float sizeFactor;
+ uniform float apex;
  uniform vec4 pose;
  out vec2 tex;
  out float light;
  void main(){
   tex=uv;
-  float x=(uv.x-.5)*geometry.y, y=uv.y*geometry.z;
+  float x=uv.x*geometry.y-geometry.w, y=uv.y*geometry.z;
   float cloth=smoothstep(27.,62.,y);
-  float a=pose.x*smoothstep(12.,32.,y)+pose.y*uv.y;
+  float a=pose.x*mix(smoothstep(12.,32.,y),1.,paired)+pose.y*uv.y;
   float swing=pose.z+pose.w*uv.y;
   float phase=uv.x*39.+uv.y*1.4;
-  float z=cloth*(12.*(1.-4.*pow(abs(uv.x-.5),2.))+2.6*sin(phase));
+  float z=cloth*mix(1.,sin(abs(a)),paired)*(12.*(1.-4.*pow(abs(uv.x-.5),2.))+2.6*sin(phase));
   float side=x*cos(a)+z*sin(a);
   float depth=z*cos(a)-x*sin(a);
   float k=1150./(1150.-depth);
-  vec2 world=vec2(geometry.x,78.)+k*mat2(cos(swing),sin(swing),-sin(swing),cos(swing))*vec2(side,y);
+  // Keep the wooden hanger apex seated under the wire in both views.
+  vec2 point=mix(vec2(0.,apex),k*vec2(side,y),sizeFactor);
+  vec2 world=vec2(geometry.x,78.)+mat2(cos(swing),sin(swing),-sin(swing),cos(swing))*point;
   gl_Position=vec4(world/vec2(350.,-262.5)+vec2(-1.,1.),0.,1.);
   light=1.-cloth*(.14*abs(sin(a))+.044*cos(phase)+.045*uv.y);
  }`,
@@ -256,14 +299,19 @@ function makeRenderer() {
     `#version 300 es
  precision highp float;
  uniform sampler2D garment;
+ uniform float opacity;
  in vec2 tex;in float light;
  out vec4 color;
- void main(){color=texture(garment,tex);color.rgb*=light;}`,
+ void main(){color=texture(garment,tex)*opacity;color.rgb*=light;}`,
   );
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const geometry = gl.getUniformLocation(program, "geometry"),
+    opacity = gl.getUniformLocation(program, "opacity"),
+    apex = gl.getUniformLocation(program, "apex"),
+    sizeFactor = gl.getUniformLocation(program, "sizeFactor"),
+    paired = gl.getUniformLocation(program, "paired"),
     pose = gl.getUniformLocation(program, "pose");
   const grid = [],
     indices = [],
@@ -273,7 +321,8 @@ function makeRenderer() {
     for (let x = 0; x <= cols; x++) {
       grid.push(x / cols, y / rows);
       const n = y * (cols + 1) + x;
-      if (x < cols && y < rows) indices.push(n, n + 1, n + cols + 1, n + 1, n + cols + 2, n + cols + 1);
+      if (x < cols && y < rows)
+        indices.push(n, n + 1, n + cols + 1, n + 1, n + cols + 2, n + cols + 1);
     }
   for (const [target, data] of [
     [gl.ARRAY_BUFFER, new Float32Array(grid)],
@@ -300,13 +349,17 @@ function makeRenderer() {
     draw(list) {
       gl.viewport(0, 0, screenCanvas.width, screenCanvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      for (const p of list) {
-        gl.bindTexture(gl.TEXTURE_2D, p.texture);
-        gl.uniform3f(geometry, p.x, p.width, p.height);
+      for (const { p, view, angle, alpha } of list) {
+        gl.bindTexture(gl.TEXTURE_2D, view.texture);
+        gl.uniform1f(opacity, alpha);
+        gl.uniform1f(apex, p.apex);
+        gl.uniform1f(sizeFactor, p.size);
+        gl.uniform1f(paired, p.side ? 1 : 0);
+        gl.uniform4f(geometry, p.x, view.width, view.height, view.pivot);
         gl.uniform4f(
           pose,
-          p.angle,
-          (p.open - p.trail) * p.yaw * 0.32,
+          angle,
+          (p.open - p.trail) * (p.side && p.home === 350 ? -p.yaw : p.yaw) * 0.32,
           p.swing,
           (p.tail - p.sway) * 0.76,
         );
@@ -319,22 +372,29 @@ function makeRenderer() {
 function fallback() {
   return {
     add(p) {
+      p.canvas.hidden = true;
       Object.assign(p.canvas.style, {
         top: (100 * 78) / 525 + "%",
         width: p.width / 7 + "%",
         height: "auto",
-        transformOrigin: "50% 0",
+        transformOrigin: (100 * p.pivot) / p.width + "% 0",
       });
       stage.append(p.canvas);
     },
     draw(list) {
-      list.forEach((p, i) =>
-        Object.assign(p.canvas.style, {
-          left: (p.x - p.width / 2) / 7 + "%",
+      for (const p of pieces) {
+        p.front.canvas.hidden = true;
+        if (p.side) p.side.canvas.hidden = true;
+      }
+      list.forEach(({ p, view, angle, alpha }, i) => {
+        view.canvas.hidden = false;
+        Object.assign(view.canvas.style, {
+          left: (p.x - view.pivot) / 7 + "%",
+          opacity: alpha,
           zIndex: i,
-          transform: "rotate(" + p.swing + "rad) rotateY(" + p.angle + "rad)",
-        }),
-      );
+          transform: `rotate(${p.swing}rad) translateY(${(100 * p.apex * (1 - p.size)) / view.height}%) rotateY(${angle}rad) scale(${p.size})`,
+        });
+      });
     },
   };
 }
@@ -346,6 +406,24 @@ let pieces = [],
   frame = 0,
   last = 0,
   elapsed = 0;
+// Match the two photographed views at the same projected width during the
+// turn. Only the short handoff uses both surfaces. The wire is drawn once.
+function surfaces(p) {
+  if (!p.side) return [{ p, view: p.front, angle: p.angle, alpha: 1 }];
+  const t = clamp(p.open);
+  const sign = p.home < 350 ? 1 : -1;
+  const halfTurn = clamp((t - 0.2) / 0.19);
+  const fade = halfTurn * halfTurn * (3 - 2 * halfTurn);
+  const sideYaw = Math.acos(clamp((p.step + 18) / p.side.width, 0.68, 1));
+  const close = Math.min(0.92, sideYaw + p.pack * 0.46);
+  const angle = close * (1 - clamp(t / 0.29)) - Math.max(0, t - 0.29) * 1.7;
+  const joint = Math.acos(clamp(p.side.width / p.front.width));
+  const turn = (joint * (1 - t)) / 0.71;
+  const layers = [];
+  if (fade < 1) layers.push({ p, view: p.side, angle: sign * angle, alpha: 1 - fade * fade });
+  if (fade > 0) layers.push({ p, view: p.front, angle: sign * turn, alpha: fade });
+  return layers;
+}
 function draw() {
   for (const p of pieces) {
     p.swing = clamp(p.sway, -0.156, 0.156);
@@ -360,7 +438,7 @@ function draw() {
     p.angle = clamp(p.yaw * (1 - p.open) * (1 + 0.22 * p.pack), -1.31, 1.31);
   }
   const depth = (p) => p.open * 10 - Math.abs(350 - p.home) / 350;
-  renderer.draw([...pieces].sort((a, b) => depth(a) - depth(b)));
+  renderer.draw([...pieces].sort((a, b) => depth(a) - depth(b)).flatMap(surfaces));
 }
 function tick(now) {
   let dt = Math.min(0.07, (now - last) / 1000);
@@ -394,6 +472,54 @@ function select(index) {
     frame = requestAnimationFrame(tick);
   }
 }
+// A private review sheet is available to the generating agent at #review.
+// All cutouts use one common scale, so errors can't hide behind overlap.
+function reviewSheet(rack) {
+  const panel = document.createElement("section");
+  panel.style.cssText =
+    "background:#faf6ee;color:#39291f;width:100%;padding:20px;box-sizing:border-box";
+  const title = document.createElement("h1");
+  title.textContent = "Real Closet · Proportion review";
+  title.style.cssText = "margin:0 0 12px;font:26px Georgia,serif";
+  const grid = document.createElement("div");
+  grid.style.cssText =
+    "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,292px),1fr));gap:12px";
+  panel.append(title, grid);
+  for (const p of rack) {
+    const card = document.createElement("article");
+    const label = document.createElement("b");
+    label.textContent =
+      String(p.i + 1).padStart(2, "0") + "   " + p.fit.cut + "   /   " + Math.round(p.fit.height);
+    const frame = document.createElement("canvas");
+    frame.width = 800;
+    frame.height = 772;
+    frame.style.cssText =
+      "display:block;width:100%;height:auto;position:static;filter:none;background:#dcd1bf;border-radius:6px";
+    const ctx = frame.getContext("2d");
+    ctx.scale(2, 2);
+    ctx.fillStyle = "#70523640";
+    for (const level of [0, 100, 200, 300, 355]) ctx.fillRect(0, 15 + level, 400, 1);
+    for (const [view, x] of [
+      [p.front, 128],
+      [p.side, 322],
+    ]) {
+      if (view)
+        ctx.drawImage(
+          view.canvas,
+          x - view.pivot * p.size,
+          15 - p.apex * p.size,
+          view.width * p.size,
+          view.height * p.size,
+        );
+    }
+    card.append(label, frame);
+    if (p.fit.review) card.append(p.fit.review);
+    grid.append(card);
+  }
+  stage.hidden = true;
+  document.body.append(panel);
+}
+
 async function show() {
   stage.ariaBusy = "true";
   message.textContent = "…";
@@ -403,11 +529,27 @@ async function show() {
     for (const [i, item] of items.entries()) {
       try {
         const piece = await prepare(item, i, items.length);
-        renderer.add(piece);
+        if (!reviewing) {
+          renderer.add(piece.front);
+          if (piece.side) renderer.add(piece.side);
+        }
         ready.push(piece);
-      } catch {
-        throw Error("Check image " + (i + 1));
+      } catch (err) {
+        throw Error("Check image " + (i + 1) + " · " + err.message);
       }
+    }
+    balance(ready.map((p) => p.fit));
+    stage.dataset.calibration = JSON.stringify(
+      ready.map(({ fit: f }) => ({
+        cut: f.cut,
+        height: Math.round(f.height),
+        changes: f.changes,
+        review: f.review,
+      })),
+    );
+    if (reviewing) {
+      reviewSheet(ready);
+      return;
     }
     pieces = ready;
     stage.dataset.selected = "-1";
@@ -420,6 +562,7 @@ async function show() {
   }
 }
 function point(e) {
+  if (!pieces.length) return;
   const r = stage.getBoundingClientRect();
   select(
     hitTest(pieces, (700 * (e.clientX - r.left)) / r.width, (525 * (e.clientY - r.top)) / r.height),
