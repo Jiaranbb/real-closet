@@ -29,22 +29,32 @@ test("an isolated skill builds a portable file without exposing local paths", (t
     assert.equal(page.match(/data:image\/webp;base64,/g)?.length, n + 1);
     assert.ok(!page.includes("<nav") && !page.includes("PageDown"));
   }
+  const named = join(dir, "named.html");
+  assert.notEqual(run(named, "--title", " ", input).status, 0);
+  assert.equal(run(named, "--title", '春夏 "<tag>" & $&', input).status, 0);
+  const custom = readFileSync(named, "utf8");
+  assert.ok(custom.includes('data-title="春夏 &quot;&lt;tag&gt;&quot; &amp; $&amp;"'));
   const result = run(output, ...seven);
   assert.equal(result.status, 0, result.stderr);
   const html = readFileSync(output, "utf8");
+  assert.ok(html.includes('data-title=""'));
+  assert.ok(html.includes('const defaultName = "我的衣柜 2026"'));
+  assert.ok(html.includes("（点击修改）"));
+  const id = (page) => page.match(/data-wardrobe="([^"]+)"/)[1];
+  assert.notEqual(id(html), id(custom));
   assert.ok(!html.includes(dir) && !html.includes("private photo"));
   assert.ok(html.includes("default-src 'none'"));
   assert.equal(html.match(/data:image\/webp;base64,/g)?.length, 8);
   assert.ok(!html.includes("<nav") && !html.includes("PageDown"));
   const demo = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  for (const file of ["frame.css", "credits.js"]) {
+  for (const file of ["frame.css", "credits.js", "title.js"]) {
     assert.ok(demo.includes("./skills/real-closet/assets/" + file));
     assert.ok(html.includes(readFileSync(join(skill, "assets", file), "utf8")));
   }
-  assert.deepEqual([...html.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]), [
-    "https://c.aoao.ai/",
-    "https://github.com/Jiaranbb/real-closet",
-  ]);
+  assert.deepEqual(
+    [...html.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]),
+    ["https://c.aoao.ai/", "https://github.com/Jiaranbb/real-closet"],
+  );
   const js = html.match(/<script>([\s\S]+?)<\/script>/)[1];
   new Script(js);
   assert.ok(js.includes("function wardrobeHooks("));

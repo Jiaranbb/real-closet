@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { readFile, writeFile, mkdir, realpath } from "node:fs/promises";
 import { resolve, dirname, sep, extname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,7 +8,7 @@ import { cutNames } from "../assets/calibration.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const load = (path) => readFile(resolve(root, path), "utf8");
 const usage =
-  "Usage: node build.mjs --out new.html [[--drop height] --sheet[=cut] views.png | [--clip] flat.png] ...";
+  "Usage: node build.mjs --out new.html [--title text] [[--drop height] --sheet[=cut] views.png | [--clip] flat.png] ...";
 
 async function image(file) {
   const b = await readFile(file);
@@ -31,6 +32,17 @@ async function image(file) {
 
 async function build([flag, out, ...args]) {
   if (flag !== "--out" || !out || extname(out).toLowerCase() !== ".html") throw Error(usage);
+  let title = "";
+  if (args[0] === "--title") {
+    args.shift();
+    title = args.shift()?.trim();
+    if (!title || title.startsWith("--") || /[\r\n]/.test(title)) throw Error(usage);
+  }
+  const safeTitle = title
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
   const items = [];
   let option = null,
     drop;
@@ -67,9 +79,11 @@ async function build([flag, out, ...args]) {
   const notice = (await load("LICENSE")) + "\n" + (await load("assets/NOTICE.md"));
   const frame = await load("assets/frame.css");
   const html = (await load("assets/wardrobe.html"))
+    .replace("WARDROBE_ID", randomUUID())
     .replace("/*FRAME_CSS*/", () => frame)
     .replace("CABINET_IMAGE", await image(resolve(root, "assets/backing.webp")))
-    .replace("/*RACK_SCRIPT*/", () => "const items = " + JSON.stringify(items) + ";\n" + script);
+    .replace("/*RACK_SCRIPT*/", () => "const items = " + JSON.stringify(items) + ";\n" + script)
+    .replace("INITIAL_TITLE", () => safeTitle);
   await writeFile(target, "<!--\n" + notice + "\n-->\n" + html, { flag: "wx", mode: 0o600 });
   console.log(target);
 }
@@ -77,6 +91,7 @@ async function build([flag, out, ...args]) {
 const hooks = (await load("assets/hooks.js")).replace(/^export /gm, "");
 const calibration = (await load("assets/calibration.mjs")).replace(/^export /gm, "");
 const script = [
+  await load("assets/title.js"),
   await load("assets/credits.js"),
   hooks,
   calibration,

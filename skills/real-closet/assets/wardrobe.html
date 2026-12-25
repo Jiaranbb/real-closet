@@ -39,7 +39,9 @@
         width: 100%;
         height: 100%;
         pointer-events: none;
-        filter: drop-shadow(0 8px 10px #29140555) drop-shadow(0 2px 2px #29140540);
+        /* Back wall penumbra follows the full rack silhouette, at cabinet scale. */
+        filter: drop-shadow(0 14px 18px #26120660) drop-shadow(0 3px 5px #2a140837);
+        filter: drop-shadow(.25cqw 1.62cqw 1.95cqw #26120669) drop-shadow(0 .34cqw .55cqw #2a140836);
       }
       output {
         position: absolute;
@@ -61,7 +63,7 @@
     </style>
   </head>
   <body>
-    <div class="closet">
+    <div class="closet" data-wardrobe="WARDROBE_ID" data-title="INITIAL_TITLE">
       <main
         tabindex="0"
         role="group"

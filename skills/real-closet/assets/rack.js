@@ -254,6 +254,26 @@ function hitTest(props, x, y) {
 
 // A shared cloth grid turns around the hook. The shoulder turns first,
 // the lower folds lag behind, and the rail stays fixed.
+// Bake only a feathered coverage mask once per view. Offsetting the drawing
+// off-canvas isolates its shadow, including the space between the sleeves.
+function softCoverage(view) {
+  const mask = document.createElement("canvas");
+  mask.width = Math.ceil(view.width + 48);
+  mask.height = Math.ceil(view.height + 48);
+  const ctx = mask.getContext("2d");
+  ctx.shadowBlur = 14;
+  ctx.shadowColor = "#000";
+  ctx.shadowOffsetX = mask.width;
+  ctx.drawImage(view.canvas, 24 - mask.width, 24, view.width, view.height);
+  return mask;
+}
+
+// Both sides share a camera angle. Keep the hanger apex on the wire and
+// relax the perspective down the cloth as it hangs under gravity.
+function railView(p) {
+  return clamp((p.home - 350) / 236, -1, 1) * (1 - clamp(p.open));
+}
+
 function makeRenderer() {
   const gl = screenCanvas.getContext("webgl2", { alpha: true, antialias: true });
   if (!gl) return fallback();
@@ -274,24 +294,33 @@ function makeRenderer() {
  uniform float sizeFactor;
  uniform float apex;
  uniform vec4 pose;
+ uniform float rail;
+ uniform float casting;
+ out vec2 coverageUV;
  out vec2 tex;
  out float light;
  void main(){
-  tex=uv;
-  float x=uv.x*geometry.y-geometry.w, y=uv.y*geometry.z;
+  vec2 local=uv*geometry.yz+casting*24.*(2.*uv-1.);
+  tex=local/geometry.yz;
+  coverageUV=(local+24.)/ceil(geometry.yz+48.);
+  float x=local.x-geometry.w, y=local.y;
   float cloth=smoothstep(27.,62.,y);
   float a=pose.x*mix(smoothstep(12.,32.,y),1.,paired)+pose.y*uv.y;
   float swing=pose.z+pose.w*uv.y;
-  float phase=uv.x*39.+uv.y*1.4;
-  float z=cloth*mix(1.,sin(abs(a)),paired)*(12.*(1.-4.*pow(abs(uv.x-.5),2.))+2.6*sin(phase));
+  float phase=tex.x*39.+tex.y*1.4;
+  float z=cloth*mix(1.,sin(abs(a)),paired)*(12.*(1.-4.*pow(min(.5,abs(tex.x-.5)),2.))+2.6*sin(phase));
   float side=x*cos(a)+z*sin(a);
   float depth=z*cos(a)-x*sin(a);
   float k=1150./(1150.-depth);
   // Keep the wooden hanger apex seated under the wire in both views.
   vec2 point=mix(vec2(0.,apex),k*vec2(side,y),sizeFactor);
+  float fall=max(0.,y-apex);
+  point.y-=sizeFactor*rail*x*.165*(1.-smoothstep(14.,144.,fall));
+  point.x+=sizeFactor*rail*fall*.017;
   vec2 world=vec2(geometry.x,78.)+mat2(cos(swing),sin(swing),-sin(swing),cos(swing))*point;
+  world+=casting*vec2(1.6+rail*4.,5.5);
   gl_Position=vec4(world/vec2(350.,-262.5)+vec2(-1.,1.),0.,1.);
-  light=1.-cloth*(.14*abs(sin(a))+.044*cos(phase)+.045*uv.y);
+  light=1.-cloth*(.12*abs(sin(a))+.012*cos(phase));
  }`,
   );
   shader(
@@ -300,13 +329,38 @@ function makeRenderer() {
  precision highp float;
  uniform sampler2D garment;
  uniform float opacity;
+ uniform float casting;
+ uniform float pack;
+ uniform sampler2D coverage;
+ in vec2 coverageUV;
  in vec2 tex;in float light;
  out vec4 color;
- void main(){color=texture(garment,tex)*opacity;color.rgb*=light;}`,
+ void main(){
+  float soft=texture(coverage,coverageUV).a;
+  if(casting>.5){
+    float a=soft*opacity*(.43+.065*pack);
+    color=vec4(vec3(.095,.043,.018)*a,a);
+    return;
+  }
+  vec4 col=texture(garment,tex);
+  if(col.a<.025)discard;
+  float h=tex.y;
+  float fabric=smoothstep(.075,.175,h);
+  float key=1.+.036*(1.-smoothstep(.1,.38,h));
+  float falloff=1.-.115*smoothstep(.33,1.,h);
+  float roundness=1.-.21*(1.-soft)*fabric;
+  float shade=light*key*falloff*roundness*(1.-.085*pack);
+  vec3 warm=mix(vec3(1.024,.993,.952),vec3(1.006,.971,.929),h);
+  color=vec4(min(vec3(col.a),col.rgb*shade*warm),col.a)*opacity;
+ }`,
   );
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
+  gl.uniform1i(gl.getUniformLocation(program, "coverage"), 1);
+  const casting = gl.getUniformLocation(program, "casting"),
+    rail = gl.getUniformLocation(program, "rail"),
+    pack = gl.getUniformLocation(program, "pack");
   const geometry = gl.getUniformLocation(program, "geometry"),
     opacity = gl.getUniformLocation(program, "opacity"),
     apex = gl.getUniformLocation(program, "apex"),
@@ -344,12 +398,26 @@ function makeRenderer() {
       for (const t of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T])
         gl.texParameteri(gl.TEXTURE_2D, t, gl.CLAMP_TO_EDGE);
       gl.generateMipmap(gl.TEXTURE_2D);
+      p.mask = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, p.mask);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, softCoverage(p));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      for (const axis of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T])
+        gl.texParameteri(gl.TEXTURE_2D, axis, gl.CLAMP_TO_EDGE);
       p.canvas = null;
     },
     draw(list) {
       gl.viewport(0, 0, screenCanvas.width, screenCanvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      for (const { p, view, angle, alpha } of list) {
+      // Project both sides of a turning garment before drawing either side.
+      // Source-atop shadows darken only fabric already behind the garment.
+      const render = ({ p, view, angle, alpha }, shadow) => {
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, view.mask);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.uniform1f(casting, shadow ? 1 : 0);
+        gl.uniform1f(rail, railView(p));
+        gl.uniform1f(pack, clamp(p.pack));
         gl.bindTexture(gl.TEXTURE_2D, view.texture);
         gl.uniform1f(opacity, alpha);
         gl.uniform1f(apex, p.apex);
@@ -364,6 +432,16 @@ function makeRenderer() {
           (p.tail - p.sway) * 0.76,
         );
         gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
+      };
+      for (let i = 0; i < list.length; ) {
+        const start = i;
+        while (i < list.length && list[i].p === list[start].p) i++;
+        if (start > 0) {
+          gl.blendFuncSeparate(gl.DST_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
+          for (let j = start; j < i; j++) render(list[j], true);
+          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        }
+        for (let j = start; j < i; j++) render(list[j], false);
       }
     },
   };
@@ -373,6 +451,8 @@ function fallback() {
   return {
     add(p) {
       p.canvas.hidden = true;
+      p.canvas.style.filter =
+        "sepia(.08) brightness(.96) drop-shadow(2px 12px 15px #26120655) drop-shadow(0 3px 4px #29140536)";
       Object.assign(p.canvas.style, {
         top: (100 * 78) / 525 + "%",
         width: p.width / 7 + "%",
@@ -392,7 +472,8 @@ function fallback() {
           left: (p.x - view.pivot) / 7 + "%",
           opacity: alpha,
           zIndex: i,
-          transform: `rotate(${p.swing}rad) translateY(${(100 * p.apex * (1 - p.size)) / view.height}%) rotateY(${angle}rad) scale(${p.size})`,
+
+          transform: `rotate(${p.swing}rad) skewY(${-railView(p) * 0.13}rad) translateY(${(100 * p.apex * (1 - p.size)) / view.height}%) rotateY(${angle}rad) scale(${p.size})`,
         });
       });
     },
@@ -414,7 +495,10 @@ function surfaces(p) {
   const sign = p.home < 350 ? 1 : -1;
   const halfTurn = clamp((t - 0.2) / 0.19);
   const fade = halfTurn * halfTurn * (3 - 2 * halfTurn);
-  const sideYaw = Math.acos(clamp((p.step + 18) / p.side.width, 0.68, 1));
+  // The photo already contains a side view. Extra turn depends on position
+  // and crowding only, so mirrored slots never depend on the image crop.
+  const distance = Math.abs(p.home - 350) / 236;
+  const sideYaw = clamp(0.36 * Math.sqrt(distance) + (55 - Math.min(p.step, 55)) / 60, 0, 0.78);
   const close = Math.min(0.92, sideYaw + p.pack * 0.46);
   const angle = close * (1 - clamp(t / 0.29)) - Math.max(0, t - 0.29) * 1.7;
   const joint = Math.acos(clamp(p.side.width / p.front.width));

@@ -26,6 +26,8 @@ node "/path/to/real-closet/scripts/build.mjs" --out "/private/output/wardrobe.ht
   --sheet "/private/output/01.png" --sheet "/private/output/02.png"
 ```
 
+Leave the default heading 「我的衣柜 2026 （点击修改）」 in place unless the user supplies a title. The parenthetical hint disappears on rename. To embed their title in the generated file, pass `--title "旅行衣橱"` immediately after the output path, before the images. Supply the title as one literal argument. Do not prompt for a title or infer a private name. Tell users they can click the heading to rename it, press Enter to save, Escape to cancel, or clear it to restore the preset. Browser edits stay in the current browser when local storage is available. To share a renamed copy, rebuild with the desired title.
+
 On load, the browser measures the transparent silhouettes, estimates shoulder width, body hem, sleeve extension and side depth, and fits all garments to one cabinet scale. It compares outer layers with inner layers and corrects scale outliers before the first frame. Sizes are visual estimates. A photo without a scale reference cannot establish actual dimensions.
 
 - Use the original photos to identify the cut. Plain `--sheet` infers it from the shape. When the reference makes a distinction the silhouette might miss, supply a semantic hint yourself, for example `--sheet=short-jacket` for a cropped jacket with long sleeves, or `--sheet=long-dress` for a floor-length dress. The same automatic calibration runs with and without hints.
