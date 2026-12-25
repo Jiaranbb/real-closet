@@ -82,7 +82,16 @@ Copy the prompt into another image generator and provide the original garment ph
 | Flat lays only | A full front flat lay of each item, preferably a transparent PNG | The page simulates a turn from one image, with less detail in profile |
 | Just browsing | [Open the demo](https://jiaranbb.github.io/real-closet/) | No installation or photos required |
 
-Your agent needs local file access and Node.js 20 or later to build the page. [Recording the video](skills/real-closet/references/recording.md) also requires local Chrome or Chromium and FFmpeg with libx264. A browser is all you need to open the finished page. The wardrobe displays at up to 1024 × 768 pixels and scales down on smaller screens.
+### What needs to be installed?
+
+**Your agent checks your computer first, installs only what’s missing and verifies the result.** Working tools are reused.
+
+- **HTML** requires Node.js 20 or newer and local file access.
+- **Video** requires Chrome or Chromium and FFmpeg with libx264. The agent tests frame capture and encoding. If needed, it uses npm to install recording tools in `~/.real-closet/tools` for your user account. The initial download requires an internet connection.
+
+Ask for HTML only to skip video setup. If recording is blocked, keep the page and [record the video later](skills/real-closet/references/recording.md#recovery).
+
+A browser is all you need to open the finished page. The wardrobe displays at up to 1024 × 768 pixels and scales down on smaller screens.
 
 ## Highlights
 

@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { constants } from "node:fs";
+import { constants, existsSync } from "node:fs";
 import { chmod, copyFile, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -7,6 +7,7 @@ import { pathToFileURL } from "node:url";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { setTimeout as delay } from "node:timers/promises";
+import { resolveTools } from "./lib/tools.mjs";
 import { withBrowser } from "./lib/browser.mjs";
 
 const fps = 30;
@@ -62,8 +63,8 @@ async function* frames(call, file) {
   }
 }
 
-async function encode(images, video) {
-  const proc = spawn(process.env.FFMPEG_PATH || "ffmpeg", [
+async function encode(ffmpeg, images, video) {
+  const proc = spawn(ffmpeg, [
     "-hide_banner", "-loglevel", "error", "-n", "-f", "image2pipe", "-framerate", String(fps),
     "-vcodec", "mjpeg", "-i", "pipe:0", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",
     "-crf", "17", "-movflags", "+faststart", video,
@@ -82,10 +83,13 @@ async function encode(images, video) {
 export async function record(html) {
   if (!/\.html$/i.test(html)) throw Error("Expected a generated wardrobe HTML file");
   const video = html.replace(/\.html$/i, ".mp4");
+  if (!existsSync(html)) throw Error("Missing wardrobe HTML file");
+  if (existsSync(video)) throw Error("The matching MP4 already exists");
   const temp = await mkdtemp(join(tmpdir(), "real-closet-"));
   try {
     const file = join(temp, "tour.mp4");
-    await withBrowser(join(temp, "profile"), call => encode(frames(call, html), file));
+    const tools = await resolveTools(true);
+    await withBrowser(tools.chrome, join(temp, "profile"), call => encode(tools.ffmpeg, frames(call, html), file));
     await chmod(file, 0o600);
     await copyFile(file, video, constants.COPYFILE_EXCL);
     return video;

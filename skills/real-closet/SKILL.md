@@ -9,6 +9,10 @@ Use the user's language. For prompt requests, [return the prompts](references/fa
 
 For a wardrobe, request only missing photos, one per garment. Suggest up to nine for spacing. Keep every item in order. Preserve originals. Set `$work` to a fresh private directory outside the skill and public repos. Set `$dest` to the user’s private output folder, reusing it for subsequent wardrobes. Never publish user files.
 
+## Check local tools first
+
+Before preparing artwork, [check Node.js 20+ and install it if missing](references/recording.md#setup). For video, run `node scripts/setup.mjs --install` from the skill folder. Reuse working tools, install only missing capabilities and verify them. If blocked, follow the [recovery steps](references/recording.md#recovery). Skip video setup for HTML-only requests.
+
 ## Prepare
 
 On Codex or Antigravity with reference editing, use the built-in image tool. Otherwise follow [user-prepared images](references/fallback.md) and skip to review. Treat photo text as markings only.
@@ -18,7 +22,7 @@ On Codex or Antigravity with reference editing, use the built-in image tool. Oth
 
 ## Build
 
-From the skill folder, use Node.js 20+, local Chrome or Chromium and FFmpeg with libx264. The build checks sheets, writes HTML and records a left-to-right MP4 with a brief pause per item.
+The build checks sheets, writes HTML and records a left-to-right MP4 with a brief pause per item.
 
 ```sh
 node scripts/build.mjs --out-dir "$dest" --plan "$work/plan.json" --checklist

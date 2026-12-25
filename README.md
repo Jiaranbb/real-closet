@@ -82,7 +82,16 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
 | 只有平铺图 | 每件一张完整的正面平铺图，优先用透明 PNG | 用正面图模拟侧挂和转身，侧面细节会少一些 |
 | 只想体验 | [打开女士衣橱](https://jiaranbb.github.io/real-closet/) | 无需安装或上传照片 |
 
-生成网页需要 Agent 能读写本地文件并运行 Node.js 20 或更高版本。[录制视频](skills/real-closet/references/recording.md)还需要本机有 Chrome 或 Chromium，以及支持 libx264 的 FFmpeg。打开生成的网页只需浏览器。衣橱最大显示为 1024 × 768 像素，在小屏上会等比缩小。
+### 生成网页和视频需要哪些工具？
+
+**Agent 会先检查本机环境，只安装缺少的工具，装好后再验证。** 已有的工具能正常使用，就不会重复安装。
+
+- **生成网页**需要 Node.js 20 或更高版本，以及本地文件读写权限。
+- **录制视频**需要 Chrome 或 Chromium，以及支持 libx264 的 FFmpeg。Agent 会试录一帧并测试编码。缺少录制工具时，会通过 npm 安装到当前用户的 `~/.real-closet/tools` 目录，首次下载需要联网。
+
+只想要网页，可以告诉 Agent「只生成 HTML」，跳过视频依赖安装。如果录制受阻，仍可保留网页，之后再[单独补录视频](skills/real-closet/references/recording.md#recovery)。
+
+打开成品网页只需浏览器。衣橱最大显示为 1024 × 768 像素，在小屏上会等比缩小。
 
 ## 核心能力
 

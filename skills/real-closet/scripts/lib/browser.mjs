@@ -1,25 +1,10 @@
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import { once } from "node:events";
-
-function chromePath() {
-  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
-  const paths = [
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/Applications/Chromium.app/Contents/MacOS/Chromium",
-    "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
-  ];
-  for (const base of [process.env.PROGRAMFILES, process.env["PROGRAMFILES(X86)"], process.env.LOCALAPPDATA]) {
-    if (base) paths.push(join(base, "Google/Chrome/Application/chrome.exe"));
-  }
-  return paths.find(file => existsSync(file)) || "google-chrome";
-}
 
 // Chrome DevTools Protocol over private pipes. Never connect to a user's
 // running browser or expose a debugging port for a page containing photos.
-export async function withBrowser(profile, render) {
-  const browser = spawn(chromePath(), [
+export async function withBrowser(executable, profile, render) {
+  const browser = spawn(executable, [
     "--headless", "--remote-debugging-pipe", "--user-data-dir=" + profile,
     "--no-first-run", "--no-default-browser-check", "--disable-background-networking",
     "--disable-extensions", "--disable-sync", "--no-startup-window",
