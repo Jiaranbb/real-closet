@@ -1,0 +1,4 @@
+interface:
+  display_name: "My Closet"
+  short_description: "Turn clothing photos into a local interactive closet"
+  default_prompt: "Use $my-closet to make an interactive offline closet from my clothing photos."

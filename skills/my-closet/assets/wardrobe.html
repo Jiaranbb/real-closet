@@ -8,7 +8,7 @@
       content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
     />
     <link rel="icon" href="data:," />
-    <title>Wardrobe Rack</title>
+    <title>My Closet</title>
     <style>
       body {
         margin: 0;
@@ -42,7 +42,6 @@
         pointer-events: none;
         filter: drop-shadow(0 8px 10px #29140555) drop-shadow(0 2px 2px #29140540);
       }
-      nav,
       output {
         position: absolute;
         bottom: 3%;
@@ -53,23 +52,6 @@
         border-radius: 2em;
         white-space: nowrap;
         z-index: 10;
-      }
-      nav:not([hidden]) {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-      button {
-        background: none;
-        color: inherit;
-        cursor: pointer;
-        border: none;
-        font-size: 20px;
-        width: 44px;
-        height: 44px;
-      }
-      button:disabled {
-        opacity: 0.35;
       }
       output:not(:empty) {
         padding: 10px 20px;
@@ -83,10 +65,6 @@
       aria-label="Wardrobe. Hover, swipe or use arrow keys. Escape resets."
     >
       <canvas aria-hidden="true"></canvas>
-      <nav hidden>
-        <button aria-label="Previous rail">←</button><span aria-live="polite"></span
-        ><button aria-label="Next rail">→</button>
-      </nav>
       <output></output>
     </main>
     <script>

@@ -1,9 +1,7 @@
 // The builder injects items as data URLs, in upload order.
 const stage = document.querySelector("main"),
   screenCanvas = stage.querySelector("canvas");
-const message = stage.querySelector("output"),
-  nav = stage.querySelector("nav");
-const [prev, next] = nav.querySelectorAll("button");
+const message = stage.querySelector("output");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
@@ -165,14 +163,16 @@ function spring(g, key, v, target, w, damping, h) {
 
 const { abs } = Math;
 function update(props, selection, dt) {
-  let a = props[selection];
+  const a = props[selection];
+  // Reserve space for the open item even when many neighbours share the rail.
+  const gap = a ? Math.min(32, (410 - a.width) / Math.max(1, props.length - 3)) : 0;
   const tx = a
     ? clamp(
         a.home,
-        selection === 0 ? 70 + a.width / 2 : 92 + a.width / 2 + 42 + (selection - 1) * 32,
+        selection === 0 ? 70 + a.width / 2 : 92 + a.width / 2 + 42 + (selection - 1) * gap,
         selection === props.length - 1
           ? 630 - a.width / 2
-          : 604 - a.width / 2 - 42 - (props.length - 2 - selection) * 32,
+          : 604 - a.width / 2 - 42 - (props.length - 2 - selection) * gap,
       )
     : 0;
   let left = tx - (a ? a.width / 2 : 0) - 43,
@@ -303,9 +303,6 @@ function makeRenderer() {
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   return {
-    remove(p) {
-      gl.deleteTexture(p.texture);
-    },
     add(p) {
       p.texture = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, p.texture);
@@ -345,9 +342,6 @@ function fallback() {
       });
       stage.append(p.canvas);
     },
-    remove(p) {
-      p.canvas.remove();
-    },
     draw(list) {
       list.forEach((p, i) =>
         Object.assign(p.canvas.style, {
@@ -362,7 +356,6 @@ function fallback() {
 
 const renderer = makeRenderer();
 let pieces = [],
-  page = 0,
   selection = -1,
   frame = 0,
   last = 0,
@@ -395,7 +388,7 @@ function select(index) {
     "aria-label",
     index < 0
       ? "Wardrobe. Swipe or press arrow keys to browse."
-      : "Garment " + (page * 9 + index + 1) + " of " + items.length,
+      : "Garment " + (index + 1) + " of " + items.length,
   );
   cancelAnimationFrame(frame);
   if (reduced.matches) {
@@ -407,46 +400,32 @@ function select(index) {
     frame = requestAnimationFrame(tick);
   }
 }
-const pages = Math.ceil(items.length / 9);
-async function show(n) {
-  if (n < 0 || n >= pages || stage.ariaBusy === "true") return;
+async function show() {
   stage.ariaBusy = "true";
-  prev.disabled = next.disabled = true;
   message.textContent = "…";
-  const group = items.slice(9 * n, 9 * n + 9);
   try {
-    const prepared = await Promise.all(
-      group.map(async (item, i) => {
-        try {
-          return await prepare(item, i, group.length);
-        } catch {
-          throw Error("Check image " + (9 * n + i + 1));
-        }
-      }),
-    );
-    cancelAnimationFrame(frame);
-    pieces.forEach(renderer.remove);
-    pieces = prepared;
-    pieces.forEach(renderer.add);
-    page = n;
-    selection = -1;
+    // Upload one texture at a time so large sets don't decode all source photos at once.
+    const ready = [];
+    for (const [i, item] of items.entries()) {
+      try {
+        const piece = await prepare(item, i, items.length);
+        renderer.add(piece);
+        ready.push(piece);
+      } catch {
+        throw Error("Check image " + (i + 1));
+      }
+    }
+    pieces = ready;
     stage.dataset.selected = "-1";
-    nav.querySelector("span").textContent = n + 1 + " / " + pages;
     message.textContent = "";
     draw();
   } catch (err) {
     message.textContent = err.message;
   } finally {
-    prev.disabled = page === 0;
-    next.disabled = page === pages - 1;
     stage.ariaBusy = "false";
   }
 }
-nav.hidden = pages === 1;
-prev.onclick = () => show(page - 1);
-next.onclick = () => show(page + 1);
 function point(e) {
-  if (nav.contains(e.target)) return;
   const r = stage.getBoundingClientRect();
   select(
     hitTest(pieces, (700 * (e.clientX - r.left)) / r.width, (525 * (e.clientY - r.top)) / r.height),
@@ -467,8 +446,6 @@ stage.onkeydown = (e) => {
     Escape: () => select(-1),
     Home: () => select(0),
     End: () => select(pieces.length - 1),
-    PageUp: () => show(page - 1),
-    PageDown: () => show(page + 1),
   };
   if (Object.hasOwn(actions, e.key)) {
     e.preventDefault();
@@ -481,4 +458,4 @@ new ResizeObserver(() => {
   draw();
 }).observe(stage);
 screenCanvas.addEventListener("webglcontextrestored", () => location.reload());
-show(0);
+show();

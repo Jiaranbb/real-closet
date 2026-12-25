@@ -12,8 +12,8 @@ from the publisher. No rights to third-party trademarks are granted.
 本目录及子目录中的 WebP 图片、GIF 和 MP4 演示视频来自「嗷嗷衣橱」，包含 AI 辅助制作的素材。代码采用 MIT 许可。
 示例素材可随本演示及其修改版本复制、再分发，请保留此说明。用于其他产品时，请换用自己的图片或另行取得许可。
 
-The bundled Wardrobe Rack skill may include a copy of the empty cabinet
+The bundled My Closet skill may include a copy of the empty cabinet
 (`backing.webp`). You may embed that cabinet in local wardrobes generated
 with the skill. This notice does not cover the photos you provide.
 
-「Wardrobe Rack」技能随附空柜背景，可将其嵌入用该技能生成的本地衣橱。此说明不涉及你提供的照片。
+「My Closet」技能随附空柜背景，可将其嵌入用该技能生成的本地衣橱。此说明不涉及你提供的照片。

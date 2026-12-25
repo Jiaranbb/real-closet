@@ -23,8 +23,7 @@ async function image(file) {
 }
 
 async function build([flag, out, ...args]) {
-  if (flag !== "--out" || !out || extname(out).toLowerCase() !== ".html" || !args.length)
-    throw Error(usage);
+  if (flag !== "--out" || !out || extname(out).toLowerCase() !== ".html") throw Error(usage);
   const items = [];
   let clip = false;
   for (const file of args) {
@@ -36,7 +35,7 @@ async function build([flag, out, ...args]) {
     items.push({ src: await image(file), clip });
     clip = false;
   }
-  if (clip) throw Error(usage);
+  if (clip || !items.length) throw Error(usage);
   const target = resolve(out);
   await mkdir(dirname(target), { recursive: true });
   if (((await realpath(dirname(target))) + sep).startsWith(root))

@@ -9,8 +9,8 @@ import { Script } from "node:vm";
 test("an isolated skill builds a portable file without exposing local paths", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "rack test "));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const skill = join(dir, "wardrobe-rack");
-  cpSync(new URL("../skills/wardrobe-rack/", import.meta.url), skill, { recursive: true });
+  const skill = join(dir, "my-closet");
+  cpSync(new URL("../skills/my-closet/", import.meta.url), skill, { recursive: true });
   const input = join(dir, "private photo.webp"),
     output = join(dir, "closet", "wardrobe.html");
   cpSync(join(skill, "assets/backing.webp"), input);
@@ -19,21 +19,32 @@ test("an isolated skill builds a portable file without exposing local paths", (t
       cwd: dir,
       encoding: "utf8",
     });
-  const result = run(output, input, "--clip", input);
+  const seven = [input, "--clip", input, input, input, input, input, "--clip", input];
+  assert.notEqual(run(output).status, 0);
+  for (const n of [1, 6, 8, 14]) {
+    const path = join(dir, n + ".html");
+    const build = run(path, ...Array(n).fill(input));
+    assert.equal(build.status, 0, build.stderr);
+    const page = readFileSync(path, "utf8");
+    assert.equal(page.match(/data:image\/webp;base64,/g)?.length, n + 1);
+    assert.ok(!page.includes("<nav") && !page.includes("PageDown"));
+  }
+  const result = run(output, ...seven);
   assert.equal(result.status, 0, result.stderr);
   const html = readFileSync(output, "utf8");
   assert.ok(!html.includes(dir) && !html.includes("private photo"));
   assert.ok(html.includes("default-src 'none'"));
-  assert.equal(html.match(/data:image\/webp;base64,/g)?.length, 3);
+  assert.equal(html.match(/data:image\/webp;base64,/g)?.length, 8);
+  assert.ok(!html.includes("<nav") && !html.includes("PageDown"));
   const js = html.match(/<script>([\s\S]+?)<\/script>/)[1];
   new Script(js);
   assert.deepEqual(
     JSON.parse(js.match(/const items = (.+);/)[1]).map((item) => item.clip),
-    [false, true],
+    [false, true, false, false, false, false, true],
   );
-  assert.notEqual(run(output, input).status, 0);
+  assert.notEqual(run(output, ...seven).status, 0);
   assert.equal(readFileSync(output, "utf8"), html);
-  assert.notEqual(run(join(skill, "unsafe.html"), input).status, 0);
+  assert.notEqual(run(join(skill, "unsafe.html"), ...seven).status, 0);
   writeFileSync(input, "not an image");
-  assert.notEqual(run(join(dir, "invalid.html"), input).status, 0);
+  assert.notEqual(run(join(dir, "invalid.html"), ...seven).status, 0);
 });

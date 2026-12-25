@@ -1,4 +1,0 @@
-interface:
-  display_name: "Wardrobe Rack"
-  short_description: "Turn your garment photos into a local interactive wardrobe"
-  default_prompt: "Use $wardrobe-rack to make a local interactive wardrobe from my clothing photos."
