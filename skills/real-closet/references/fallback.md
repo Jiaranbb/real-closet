@@ -22,7 +22,7 @@ Explain that this mode simulates the side view and cannot recover hidden details
 Use Node.js 20+ from the skill folder. Pass isolated PNG, JPEG or WebP files in user order. Place `--clip` before each bottom. Use plain paths for tops, outerwear and dresses. Only if the user supplies a title, add `--title "<user-provided title>"` immediately after the output path.
 
 ```sh
-node scripts/build.mjs --out "$work/wardrobe.html" \
+node scripts/build.mjs --out-dir "$dest" \
   --clip "$work/skirt.png" "$work/blouse.png" --checklist
 ```
 

@@ -44,7 +44,7 @@ if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.me
       else if (result.skipped) process.exitCode = 2;
     } else {
       if (!args.length || (args[0] === "--plan" && args.length !== 2) || args[0] === "--report")
-        throw Error("Use --plan plan.json, --report wardrobe.html or two-view PNG paths");
+        throw Error("Use --plan plan.json, --report <generated.html> or two-view PNG paths");
       const entries = args[0] === "--plan" ? await readPlan(args[1]) : args.map((path) => ({ path }));
       console.log(JSON.stringify(await checkBatch(entries), null, 2));
     }

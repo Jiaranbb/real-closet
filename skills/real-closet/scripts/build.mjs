@@ -4,6 +4,8 @@ import { resolve, dirname, sep, extname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { checklist, checklistPath } from "./lib/checklist.mjs";
+import { writeDated } from "./lib/output.mjs";
+import { record } from "./record.mjs";
 import { readPlan } from "./lib/plan.mjs";
 import { checkBatch, inspectSheet } from "./validate.mjs";
 import { cutNames } from "../assets/calibration.mjs";
@@ -11,7 +13,7 @@ import { cutNames } from "../assets/calibration.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const load = (path) => readFile(resolve(root, path), "utf8");
 const usage =
-  "Usage: node build.mjs --out new.html [--title text] (--plan plan.json | [[--drop height] --sheet[=cut] views.png | [--clip] flat.png] ...) [--checklist]";
+  "Usage: node build.mjs (--out-dir folder | --out new.html) [--title text] (--plan plan.json | [[--drop height] --sheet[=cut] views.png | [--clip] flat.png] ...) [--checklist]";
 
 async function image(file, sheet = false) {
   const b = await readFile(file);
@@ -79,7 +81,8 @@ async function readItems(args) {
 }
 
 async function build([flag, out, ...args]) {
-  if (flag !== "--out" || !out || extname(out).toLowerCase() !== ".html") throw Error(usage);
+  const bundle = flag === "--out-dir";
+  if (!out || (!bundle && (flag !== "--out" || extname(out).toLowerCase() !== ".html"))) throw Error(usage);
   let title = "";
   if (args[0] === "--title") {
     args.shift();
@@ -94,9 +97,9 @@ async function build([flag, out, ...args]) {
   const review = args.at(-1) === "--checklist";
   if (review) args.pop();
   const items = await readItems(args);
-  const target = resolve(out);
-  await mkdir(dirname(target), { recursive: true });
-  if (((await realpath(dirname(target))) + sep).startsWith(root))
+  const dir = bundle ? resolve(out) : dirname(resolve(out));
+  await mkdir(dir, { recursive: true, mode: 0o700 });
+  if (((await realpath(dir)) + sep).startsWith(root))
     throw Error("Choose an output directory outside the installed skill.");
   const notice = (await load("LICENSE")) + "\n" + (await load("assets/NOTICE.md"));
   const frame = await load("assets/frame.css");
@@ -117,15 +120,18 @@ async function build([flag, out, ...args]) {
     .replace("CABINET_IMAGE", await image(resolve(root, "assets/backing.webp")))
     .replace("/*RACK_SCRIPT*/", () => "const items = " + JSON.stringify(items) + ";\n" + script)
     .replace("INITIAL_TITLE", () => safeTitle);
-  const reviewFile = checklistPath(target);
+  const page = "<!--\n" + notice + "\n-->\n" + html;
   const reviewText = review ? await checklist(items) : null;
-  if (review) {
-    const siblings = await readdir(dirname(target));
-    if (siblings.includes(basename(reviewFile))) throw Error("Choose a fresh output name for the checklist");
+  const target = bundle ? await writeDated(dir, page) : resolve(out);
+  const reviewFile = checklistPath(target);
+  if (!bundle) {
+    if (review && (await readdir(dir)).includes(basename(reviewFile)))
+      throw Error("Choose a fresh output name for the checklist");
+    await writeFile(target, page, { flag: "wx", mode: 0o600 });
   }
-  await writeFile(target, "<!--\n" + notice + "\n-->\n" + html, { flag: "wx", mode: 0o600 });
   if (review) await writeFile(reviewFile, reviewText, { flag: "wx", mode: 0o600 });
   console.log(target);
+  if (bundle) console.log(await record(target));
 }
 // Inline the same vector hooks as the demo, with no file:// module imports.
 const hooks = (await load("assets/hooks.js")).replace(/^export /gm, "");

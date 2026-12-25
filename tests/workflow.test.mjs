@@ -98,7 +98,7 @@ test("review report requires every garment and distinguishes skips, failures and
   const report = () => run("validate", "--report", "set.html");
   const start = report();
   assert.equal(start.status, 1, start.stderr);
-  assert.equal(JSON.parse(start.stdout).pending, 3 * 6 + 2 + 9);
+  assert.equal(JSON.parse(start.stdout).pending, 3 * 6 + 2 + 9 + 2);
   const checked = blank.replaceAll("- [ ]", "- [x]");
   writeFileSync(file, checked);
   assert.equal(report().status, 0);

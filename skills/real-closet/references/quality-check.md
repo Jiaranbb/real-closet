@@ -34,4 +34,9 @@ Compare each original and its paired views at a readable size. Note any intentio
 - [ ] Inspect the link targets locally. Jiaran points to https://c.aoao.ai/ and Real Closet to https://github.com/Jiaranbb/real-closet.
 - [ ] The HTML includes the license, excludes private file paths and planning notes, and contains only the intended artwork.
 
-Run `node scripts/validate.mjs --report "$work/wardrobe.html"` on the matching HTML file. Exit 0 means every item passed, 1 means pending, failed or invalid, and 2 means incomplete coverage due to skips. Resolve pending checks. Report any failures and skips with reasons. Keep this checklist private and deliver the normal HTML without the review fragment.
+## Video
+
+- [ ] The matching MP4 plays, shows the full cabinet, title and watermark, and contains no browser controls or private paths.
+- [ ] Playback starts on the whole rail, opens each garment once from left to right with a short pause, then returns to the whole rail.
+
+Run `node scripts/validate.mjs --report "$html"` on the matching HTML file. Exit 0 means every item passed, 1 means pending, failed or invalid, and 2 means incomplete coverage due to skips. Resolve pending checks. Report any failures and skips with reasons. Keep this checklist private and deliver the MP4 and the normal HTML without the review fragment.

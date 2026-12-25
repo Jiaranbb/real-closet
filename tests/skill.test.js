@@ -38,7 +38,9 @@ test("an isolated skill builds a portable file without exposing local paths", (t
   assert.equal(result.status, 0, result.stderr);
   const html = readFileSync(output, "utf8");
   const license = readFileSync(new URL("../LICENSE", import.meta.url), "utf8");
-  assert.match(license, /^Copyright .*\bJiaran\b.*original author/m);
+  assert.match(license, /^MIT License/);
+  assert.match(license, /Copyright .*Jiaran/);
+  assert.doesNotMatch(license, /watermark|visible attribution/i);
   assert.equal(readFileSync(join(skill, "LICENSE"), "utf8"), license);
   for (const page of [html, custom]) assert.ok(page.startsWith("<!--\n" + license));
   assert.ok(html.includes('data-title=""'));

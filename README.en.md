@@ -10,7 +10,7 @@
 
 [中文](README.md) · **[Try the wardrobe](https://jiaranbb.github.io/real-closet/)** · [Quick start](#quick-start) · [HD video](https://jiaranbb.github.io/real-closet/assets/demo/wardrobe.mp4) · [Issues](https://github.com/Jiaranbb/real-closet/issues) · [Contact](SUPPORT.md#support)
 
-**Send one photo per garment and browse your own clothes on a wooden rail.** With the `real-closet` AI skill, your agent hangs the pieces in your chosen order and gives you one HTML file you can open offline.
+**Send one photo per garment and browse your own clothes on a wooden rail.** With the `real-closet` AI skill, your agent hangs the pieces in your chosen order and gives you an offline interactive page and a video tour.
 
 [![Browse nine garments in the oak wardrobe. Click for the HD video.](assets/demo/wardrobe.gif)](https://jiaranbb.github.io/real-closet/assets/demo/wardrobe.mp4)
 
@@ -23,8 +23,15 @@ Install and use this skill to make my wardrobe https://github.com/Jiaranbb/real-
 ```
 
 1. **Send your photos.** Send one per item in the order you want them hung. Start with **nine or fewer** so you can see each piece clearly. There’s no item limit.
-2. **Build the wardrobe.** Your agent uses the prepared images to create the page, adjust proportions and review each piece.
-3. **Double-click `wardrobe.html`.** Hover or swipe to browse. Click the title on the top wooden panel to rename your wardrobe.
+2. **Build the wardrobe.** Your agent prepares the images, adjusts proportions and checks each piece. It delivers two files by default.
+3. **Browse or share.** Double-click the HTML file to browse with your mouse or finger. Click the title to rename the wardrobe. Share the MP4 for a guided tour.
+
+| Example file | What you get |
+| --- | --- |
+| `Real-closet-20261225.html` | An offline wardrobe you can browse in any order. |
+| `Real-closet-20261225.mp4` | A left-to-right tour that pauses on each piece and ends with the full wardrobe. |
+
+Both filenames use the local date. A second wardrobe in the same folder on the same day adds `-2` to both names, followed by `-3`, `-4` and so on.
 
 If the agent needs a restart, reopen it and ask it to use real-closet to make your wardrobe.
 
@@ -60,13 +67,11 @@ Give me the real-closet prompts for preparing garment images.
 
 Copy the prompt into another image generator and provide the original garment photo as a reference. Generate one transparent PNG per garment with both front and side views. Send the finished images back to your agent in order to build the wardrobe.
 
-## Hang your own clothes
+## Use cases
 
-| Occasion | Try asking your agent |
-| --- | --- |
-| Seasonal reset | Hang my fall clothes on one rail. Put skirts first, then shirts, knits and jackets. |
-| Packing a bag | Hang everything I’m packing in upload order. Keep the prints and collar details from my photos. |
-| New collection | Make a browsable spring collection from these product photos. Check the collars, buttons and prints against the originals. |
+1. **Personal recap** — Pick your nine favorite pieces from the year or quarter and see them together in a realistic wardrobe.
+2. **New arrivals** — Turn seasonal picks into a browsable collection and send the page directly to customers in your private groups or chats.
+3. **Fashion storefront** — Embed the wardrobe on your shop’s website. Connect each garment to product details and a purchase option through your own store integration.
 
 ## What you need
 
@@ -77,7 +82,7 @@ Copy the prompt into another image generator and provide the original garment ph
 | Flat lays only | A full front flat lay of each item, preferably a transparent PNG | The page simulates a turn from one image, with less detail in profile |
 | Just browsing | [Open the demo](https://jiaranbb.github.io/real-closet/) | No installation or photos required |
 
-Your agent needs local file access and Node.js 20 or later to build the page. No extra packages are required. You only need a browser to open the finished file. The wardrobe displays at up to 1024 × 768 pixels and scales down on smaller screens.
+Your agent needs local file access and Node.js 20 or later to build the page. [Recording the video](skills/real-closet/references/recording.md) also requires local Chrome or Chromium and FFmpeg with libx264. A browser is all you need to open the finished page. The wardrobe displays at up to 1024 × 768 pixels and scales down on smaller screens.
 
 ## Highlights
 
@@ -153,10 +158,4 @@ WeChat official account **嘉然学习笔记** · WeChat `evadebot` · [X @_jiar
 
 ## License
 
-Starting with 3.0.0, the code uses the project-specific [Real Closet Attribution License](LICENSE). Earlier releases under MIT retain their original terms.
-
-**Keep the attribution watermark visible and legible at the bottom of every wardrobe page.** Keep both [Jiaran](https://c.aoao.ai/) and [Real Closet](https://github.com/Jiaranbb/real-closet) clickable with their original destinations. This applies to the demo, generated offline pages, modifications and embedded wardrobes. You may restyle the credit or translate the surrounding text. Do not remove, hide, cover or crop it, or disable either link.
-
-Retain the license and copyright notice in all copies or substantial portions of the software. Source comments or license files alone do not satisfy the visible credit requirement. Your own photos need no watermark.
-
-See the [demo terms](assets/NOTICE.md) for textures and video.
+The code is available under the [MIT License](LICENSE). See the [artwork terms](assets/NOTICE.md) for the demo textures, empty cabinet and video.

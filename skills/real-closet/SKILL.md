@@ -1,13 +1,13 @@
 ---
 name: real-closet
-description: Build an offline interactive wardrobe (沉浸式实景衣橱) from clothing photos or provide real-closet image prompts.
+description: Build an offline interactive wardrobe (沉浸式实景衣橱) and MP4 tour from clothing photos or provide real-closet image prompts.
 ---
 
 # Real Closet
 
 Use the user's language. For prompt requests, [return the prompts](references/fallback.md#image-prompts) without requiring photos or building a page.
 
-For a wardrobe, request only missing photos, one per garment. Suggest up to nine for spacing. Keep every item in order. Preserve originals. Set `$work` to a fresh private directory outside the skill and public repos. Never publish user files.
+For a wardrobe, request only missing photos, one per garment. Suggest up to nine for spacing. Keep every item in order. Preserve originals. Set `$work` to a fresh private directory outside the skill and public repos. Set `$dest` to the user’s private output folder, reusing it for subsequent wardrobes. Never publish user files.
 
 ## Prepare
 
@@ -18,16 +18,18 @@ On Codex or Antigravity with reference editing, use the built-in image tool. Oth
 
 ## Build
 
-Use Node.js 20+ and a fresh path. Builds check sheets.
+From the skill folder, use Node.js 20+, local Chrome or Chromium and FFmpeg with libx264. The build checks sheets, writes HTML and records a left-to-right MP4 with a brief pause per item.
 
 ```sh
-node scripts/build.mjs --out "$work/wardrobe.html" --plan "$work/plan.json" --checklist
+node scripts/build.mjs --out-dir "$dest" --plan "$work/plan.json" --checklist
 ```
+
+Use the printed paths. The local date sets the basename (`Real-closet-YYYYMMDD`, then `-2`, `-3`, …). Set `$html` to the printed HTML path. For [recording and retries](references/recording.md), keep the same HTML.
 
 If the user provides a custom title, add `--title "<user-provided title>"` before `--plan`. Otherwise, keep the default title. For size issues see [calibration](references/calibration.md).
 
 ## Review and deliver
 
-Work through [each check](references/quality-check.md) in `wardrobe.checks.md` yourself. Skip only blocked or inapplicable checks. Run `node scripts/validate.mjs --report "$work/wardrobe.html"`. Resolve pending checks and disclose failures or skips. Keep the [license](LICENSE) and visible Jiaran and Real Closet footer links.
+Work through [each check](references/quality-check.md) in the matching `.checks.md` yourself. Skip only blocked or inapplicable checks. Run `node scripts/validate.mjs --report "$html"`. Resolve pending checks and disclose failures or skips. Keep the [MIT notice](LICENSE) in the HTML. Preserve the visible Jiaran and Real Closet watermark in both outputs and both clickable links in the page.
 
-Link the local HTML. Explain offline opening, click-to-rename, hover/swipe, arrows and Escape. Sharing the file shares embedded photos and any retained metadata.
+Link the local HTML and MP4 separately. Explain offline opening, click-to-rename, hover/swipe, arrows and Escape. Sharing the file shares embedded photos and any retained metadata.

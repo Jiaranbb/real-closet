@@ -11,7 +11,7 @@ Use the normal build first. Open the file with `#review` appended to its URL. Co
 For prebuilt sheets without a plan, use one `--sheet` per file for automatic classification. An explicit cut is optional. Only if the user supplies a title, add `--title "<user-provided title>"` immediately after the output path.
 
 ```sh
-node scripts/build.mjs --out "$work/revised.html" \
+node scripts/build.mjs --out-dir "$dest" \
   --sheet "$work/01.png" --sheet=short-jacket "$work/02.png" --checklist
 ```
 
