@@ -20,13 +20,15 @@ Send this to your agent.
 
 The installable skill lives in [`skills/real-closet`](skills/real-closet). Send one photo per garment. **We recommend nine or fewer** so each piece has room to stand out. There is no item limit. All garments hang on one rail in the order you provide them.
 
-If your agent requires a restart after installation, reopen it and ask it to use real-closet. You can also [download the skill ZIP](https://github.com/Jiaranbb/real-closet/releases/download/skill-v3.0.0/real-closet.zip), unzip it and give your agent the entire `real-closet` folder.
+If your agent requires a restart after installation, reopen it and ask it to use real-closet. You can also [download the skill ZIP](https://github.com/Jiaranbb/real-closet/releases/download/skill-v3.1.0/real-closet.zip), unzip it and give your agent the entire `real-closet` folder.
 
 - **Codex and Antigravity** with reference-image editing can work from one photo per item. Your agent uses the [image prompts](skills/real-closet/references/image-prompts.md) to create front and angled hanging views of each garment.
 - **Other agents and hosts without reference editing** will ask for individual front-facing flat lays, preferably transparent PNGs. This simplified version simulates the side view from a single image.
 - **Double-click the resulting `wardrobe.html`** to browse offline with a mouse, swipes or arrow keys. Press Esc to close the selected item.
 
-The page estimates proportions from shoulders, cuffs, hems and side profiles, then compares outerwear with lighter layers. With browser access, the agent checks both views and corrects mismatches before delivery. You don’t need to enter measurements. The estimates are for display and cannot determine clothing sizes.
+The page estimates proportions from shoulders, cuffs, hems and side profiles, then compares outerwear with lighter layers. You don’t need to enter measurements. The estimates are for display and cannot determine clothing sizes.
+
+The builder checks transparency, silhouettes and spacing in two-view PNGs. Before delivery, the agent uses a [local checklist](skills/real-closet/references/quality-check.md) to compare each piece with its photo, review proportions and motion, and check the title, credits and controls. The agent records a reason for any skipped check. The checklist stays separate from the HTML.
 
 The demo and generated pages display the wardrobe at up to 1024 × 768 pixels and scale it down on smaller screens. Click the frosted title at the top to rename the wardrobe. Press Enter to save or Escape to cancel. Save an empty name to restore the preset. Edits stay in your browser. To share a custom name, ask your agent to include it with `--title` when generating the file.
 

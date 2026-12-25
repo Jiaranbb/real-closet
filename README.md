@@ -22,13 +22,15 @@
 
 安装目录是 [`skills/real-closet`](skills/real-closet)。首次使用时，Agent 会请你发衣服照片，每件一张。**建议不超过 9 件**，挂得太密会影响展示效果。件数不限，所有衣物都会按顺序挂在同一根杆上。
 
-如果安装后需要重启，重新打开 Agent 后说「用 real-closet 生成沉浸式实景衣橱」。也可以[下载独立技能包](https://github.com/Jiaranbb/real-closet/releases/download/skill-v3.0.0/real-closet.zip)，解压后把整个 `real-closet` 目录交给 Agent 安装。
+如果安装后需要重启，重新打开 Agent 后说「用 real-closet 生成沉浸式实景衣橱」。也可以[下载独立技能包](https://github.com/Jiaranbb/real-closet/releases/download/skill-v3.1.0/real-closet.zip)，解压后把整个 `real-closet` 目录交给 Agent 安装。
 
 - **Codex 和 Antigravity** 有参考图编辑能力时，每件发一张照片即可。Agent 会按[生图提示词](skills/real-closet/references/image-prompts.md)制作正面和侧挂两种视角，保留衣物的版型和细节。
 - **其他 Agent，或缺少参考图编辑工具的环境** 会请你自备单件正面平铺图。建议使用透明 PNG。简化版会用正面图模拟侧挂和转身。
 - **双击生成的 `wardrobe.html`**，就能离线翻看。可以悬停、滑动或用方向键切换，按 Esc 收起。
 
-网页根据肩宽、袖口、衣摆和侧面轮廓估算展示比例，并对照上衣和外套的大小。能访问浏览器时，Agent 会在交付前检查正面和侧挂效果，必要时修正。无需填写尺寸。展示比例是视觉估算，无法用来判断实际尺码。
+网页根据肩宽、袖口、衣摆和侧面轮廓估算展示比例，并对照上衣和外套的大小。无需填写尺寸。展示比例是视觉估算，无法用来判断实际尺码。
+
+生成器会检查双视角 PNG 的透明背景、轮廓和间隔。交付前，Agent 会按[验收清单](skills/real-closet/references/quality-check.md)逐件核对原图、挂放比例和翻衣效果，再检查标题、水印和操作。无法验证的项目会注明原因。清单单独保存在本地。
 
 演示与生成的网页都将衣橱画面限制在 1024 × 768 像素以内，小屏等比缩小。点击柜顶的「我的衣柜 2026 （点击修改）」即可改名。按回车保存，按 Esc 取消，清空后保存可恢复预设。改名仅保存在当前浏览器。想把新名称一起分享出去，可以让 Agent 生成时用 `--title` 指定名称。
 

@@ -1,3 +1,4 @@
+import { sheetPNG } from "./fixtures/sheet.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
@@ -10,6 +11,8 @@ import { runInNewContext } from "node:vm";
 const skill = fileURLToPath(new URL("../skills/real-closet/", import.meta.url));
 const code =
   readFileSync(join(skill, "assets/calibration.mjs"), "utf8").replace(/^export /gm, "") +
+  "\n" +
+  readFileSync(join(skill, "assets/sheet-layout.mjs"), "utf8").replace(/^export /gm, "") +
   "\n" +
   readFileSync(join(skill, "assets/sheets.js"), "utf8");
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
@@ -50,13 +53,7 @@ test("flag ordering and invalid combinations", (t) => {
   t.after(() => rmSync(d, { recursive: true, force: true }));
   const path = join(d, "private.png"),
     out = join(d, "out.html");
-  writeFileSync(
-    path,
-    Buffer.from(
-      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/w8AAwMCAO+jRZkAAAAASUVORK5CYII=",
-      "base64",
-    ),
-  );
+  writeFileSync(path, sheetPNG());
   const run = (...args) =>
     spawnSync(process.execPath, [join(skill, "scripts/build.mjs"), "--out", out, ...args]);
   for (const args of [

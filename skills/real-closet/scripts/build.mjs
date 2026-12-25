@@ -1,17 +1,27 @@
 import { randomUUID } from "node:crypto";
-import { readFile, writeFile, mkdir, realpath } from "node:fs/promises";
-import { resolve, dirname, sep, extname } from "node:path";
+import { readFile, writeFile, mkdir, realpath, readdir } from "node:fs/promises";
+import { resolve, dirname, sep, extname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { checklist, checklistPath } from "./lib/checklist.mjs";
+import { readPlan } from "./lib/plan.mjs";
+import { checkBatch, inspectSheet } from "./validate.mjs";
 import { cutNames } from "../assets/calibration.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const load = (path) => readFile(resolve(root, path), "utf8");
 const usage =
-  "Usage: node build.mjs --out new.html [--title text] [[--drop height] --sheet[=cut] views.png | [--clip] flat.png] ...";
+  "Usage: node build.mjs --out new.html [--title text] (--plan plan.json | [[--drop height] --sheet[=cut] views.png | [--clip] flat.png] ...) [--checklist]";
 
-async function image(file) {
+async function image(file, sheet = false) {
   const b = await readFile(file);
+  if (sheet) {
+    try {
+      inspectSheet(b);
+    } catch (error) {
+      throw Error(file + ": " + error.message);
+    }
+  }
   let mime;
   if (
     b.length > 24 &&
@@ -30,19 +40,14 @@ async function image(file) {
   return "data:image/" + mime + ";base64," + b.toString("base64");
 }
 
-async function build([flag, out, ...args]) {
-  if (flag !== "--out" || !out || extname(out).toLowerCase() !== ".html") throw Error(usage);
-  let title = "";
-  if (args[0] === "--title") {
-    args.shift();
-    title = args.shift()?.trim();
-    if (!title || title.startsWith("--") || /[\r\n]/.test(title)) throw Error(usage);
+async function readItems(args) {
+  if (args[0] === "--plan") {
+    if (args.length !== 2) throw Error(usage);
+    return checkBatch(await readPlan(args[1]), (bytes, kind) => ({
+      src: "data:image/png;base64," + bytes.toString("base64"),
+      kind, sheet: true, clip: false,
+    }));
   }
-  const safeTitle = title
-    .replaceAll("&", "&amp;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
   const items = [];
   let option = null,
     drop;
@@ -64,14 +69,31 @@ async function build([flag, out, ...args]) {
     if (file.startsWith("--")) throw Error(usage);
     const sheet = !!option?.startsWith("--sheet");
     if (drop !== undefined && !sheet) throw Error("Use --drop immediately before --sheet");
-    const src = await image(file);
-    if (sheet && !src.startsWith("data:image/png;"))
-      throw Error("Use a transparent two-view PNG for --sheet");
+    const src = await image(file, sheet);
     items.push({ src, clip: option === "--clip", sheet, kind: option?.split("=")[1], drop });
     drop = undefined;
     option = null;
   }
   if (option || drop !== undefined || !items.length) throw Error(usage);
+  return items;
+}
+
+async function build([flag, out, ...args]) {
+  if (flag !== "--out" || !out || extname(out).toLowerCase() !== ".html") throw Error(usage);
+  let title = "";
+  if (args[0] === "--title") {
+    args.shift();
+    title = args.shift()?.trim();
+    if (!title || title.startsWith("--") || /[\r\n]/.test(title)) throw Error(usage);
+  }
+  const safeTitle = title
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+  const review = args.at(-1) === "--checklist";
+  if (review) args.pop();
+  const items = await readItems(args);
   const target = resolve(out);
   await mkdir(dirname(target), { recursive: true });
   if (((await realpath(dirname(target))) + sep).startsWith(root))
@@ -95,7 +117,14 @@ async function build([flag, out, ...args]) {
     .replace("CABINET_IMAGE", await image(resolve(root, "assets/backing.webp")))
     .replace("/*RACK_SCRIPT*/", () => "const items = " + JSON.stringify(items) + ";\n" + script)
     .replace("INITIAL_TITLE", () => safeTitle);
+  const reviewFile = checklistPath(target);
+  const reviewText = review ? await checklist(items) : null;
+  if (review) {
+    const siblings = await readdir(dirname(target));
+    if (siblings.includes(basename(reviewFile))) throw Error("Choose a fresh output name for the checklist");
+  }
   await writeFile(target, "<!--\n" + notice + "\n-->\n" + html, { flag: "wx", mode: 0o600 });
+  if (review) await writeFile(reviewFile, reviewText, { flag: "wx", mode: 0o600 });
   console.log(target);
 }
 // Inline the same vector hooks as the demo, with no file:// module imports.
@@ -105,6 +134,7 @@ const script = [
   await load("assets/title.js"),
   hooks,
   calibration,
+  (await load("assets/sheet-layout.mjs")).replace(/^export /gm, ""),
   await load("assets/sheets.js"),
   await load("assets/rack.js"),
 ].join("\n");

@@ -21,6 +21,9 @@ const silhouettes = {
   trousers: [330, 102, 1, 0],
 };
 export const cutNames = ["auto", "top", "bottom", ...Object.keys(silhouettes)];
+export function isBottom(cut) {
+  return cut === "bottom" || ["skirt", "trousers", "shorts", "short-skirt", "long-skirt"].includes(cut);
+}
 const bound = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 function median(list) {
   const sorted = list.slice().sort((a, b) => a - b);
@@ -89,7 +92,7 @@ export function estimate(front, side, hint, base, override) {
   const [length, span, body, allowance] = silhouettes[cut];
   const shoulder = front.aspect * front.shoulder;
   const limit = Math.min(355, 214 / front.aspect);
-  const bottom = ["skirt", "trousers", "shorts", "short-skirt", "long-skirt"].includes(cut);
+  const bottom = isBottom(cut);
   let target = length;
   if (bottom) {
     // Keep standard clip-hung reference sizes when their proportions are
