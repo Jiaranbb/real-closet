@@ -14,24 +14,22 @@
 
 [![女士衣橱翻衣演示，点击播放高清版](assets/demo/wardrobe.gif)](https://jiaranbb.github.io/real-closet/assets/demo/wardrobe.mp4)
 
-试试从百褶裙一路划到白衬衫，再停在驼色大衣上。两边的衣架会滑开，大衣转向你，衣摆轻晃几下才停稳。
-
 ## 30 秒开始
 
-把这句话复制给 Codex、Antigravity 或其他支持 Skill 的 Agent。
+把下面这句话发给 Agent。
 
 ```text
-请安装并使用 https://github.com/Jiaranbb/real-closet 里的 real-closet Skill，帮我把自己的衣服做成一个可以离线翻看的互动衣橱。
+请安装并使用这个 Skill 帮我做一个互动衣橱 https://github.com/Jiaranbb/real-closet
 ```
 
 1. **发照片。** 按想挂放的顺序，每件衣服发一张。建议先选 **9 件以内**，方便看清每一件。件数没有硬性上限。
-2. **等 Agent 做好衣橱。** 它会准备图片、调整比例，逐件检查后发给你本地文件链接。
+2. **生成衣橱。** Agent 会用准备好的图片生成网页，调整比例并逐件检查。
 3. **双击 `wardrobe.html`。** 用鼠标或手指翻衣服，点击柜顶的「我的衣柜 2026 （点击修改）」就能改名。
 
 如果安装后需要重启，重新打开 Agent，说「用 real-closet 做一个衣橱」即可。
 
 <details>
-<summary>其他安装方式 · ZIP、Skills CLI 和 Codex 安装脚本</summary>
+<summary>其他安装方式 · ZIP 和命令行</summary>
 
 [下载最新版 Skill](https://github.com/Jiaranbb/real-closet/releases/latest/download/real-closet.zip)，解压后把整个 `real-closet` 文件夹交给 Agent。仓库里的安装目录是 [skills/real-closet](skills/real-closet)。
 
@@ -50,6 +48,18 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
 
 </details>
 
+### 关于生图
+
+衣橱的展示效果取决于模型的生图能力。建议使用 **Codex 或 Antigravity**，并启用参考图编辑功能。
+
+如果你的 Agent 无法生图，你需要自行准备图片。安装 Skill 后，把这句话发给 Agent 即可获取[内置生图提示词](skills/real-closet/references/image-prompts.md)。
+
+```text
+给我 real-closet 里图片准备的 prompt
+```
+
+把提示词复制到其他生图软件，配合每件衣服的原图，生成一张包含正面和侧挂两种视角的透明 PNG。再把做好的图片按顺序发回 Agent，就可以生成衣橱了。
+
 ## 把自己的衣服挂进去
 
 | 使用场景 | 可以直接发给 Agent 的话 |
@@ -63,7 +73,8 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
 | 你用的工具 | 准备什么 | 展示效果 |
 | --- | --- | --- |
 | Codex 或 Antigravity，已启用参考图编辑 | 每件一张清晰照片，穿搭照、平铺图、挂拍图或商品图都可以 | Agent 用内置生图工具制作正面和侧挂两种视角 |
-| 其他 Agent，或没有参考图编辑能力 | 每件一张完整的正面平铺图，优先用透明 PNG | 用正面图模拟侧挂和转身，侧面细节会少一些 |
+| 自己用其他生图软件制作 | 每件一张透明 PNG，左边是正面，右边是侧挂 | 使用两个视角展示衣服 |
+| 只有平铺图 | 每件一张完整的正面平铺图，优先用透明 PNG | 用正面图模拟侧挂和转身，侧面细节会少一些 |
 | 只想体验 | [打开女士衣橱](https://jiaranbb.github.io/real-closet/) | 无需安装或上传照片 |
 
 生成网页时，Agent 需要能读写本地文件并运行 Node.js 20 或更高版本，无需安装额外依赖。打开成品只需浏览器。衣橱最大显示为 1024 × 768 像素，在小屏上会等比缩小。

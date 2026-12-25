@@ -14,24 +14,22 @@
 
 [![Browse nine garments in the oak wardrobe. Click for the HD video.](assets/demo/wardrobe.gif)](https://jiaranbb.github.io/real-closet/assets/demo/wardrobe.mp4)
 
-Glide from the pleated skirt to the white shirt, then pause on the camel coat. The hangers slide apart, the coat turns toward you and the hem sways before settling.
-
 ## Quick start
 
-Copy this into Codex, Antigravity or another agent that supports skills.
+Send this to your agent.
 
 ```text
-Install and use the real-closet skill from https://github.com/Jiaranbb/real-closet to turn my clothing photos into an interactive wardrobe I can browse offline.
+Install and use this skill to make my wardrobe https://github.com/Jiaranbb/real-closet
 ```
 
 1. **Send your photos.** Send one per item in the order you want them hung. Start with **nine or fewer** so you can see each piece clearly. There’s no item limit.
-2. **Let your agent build the wardrobe.** It prepares the artwork, adjusts the proportions and reviews each garment before sending you a local file link.
+2. **Build the wardrobe.** Your agent uses the prepared images to create the page, adjust proportions and review each piece.
 3. **Double-click `wardrobe.html`.** Hover or swipe to browse. Click the title on the top wooden panel to rename your wardrobe.
 
 If the agent needs a restart, reopen it and ask it to use real-closet to make your wardrobe.
 
 <details>
-<summary>More ways to install · ZIP, Skills CLI and the Codex installer</summary>
+<summary>More ways to install · ZIP and command line</summary>
 
 [Download the latest skill](https://github.com/Jiaranbb/real-closet/releases/latest/download/real-closet.zip), unzip it and give your agent the entire `real-closet` folder. In this repository the skill lives in [skills/real-closet](skills/real-closet).
 
@@ -50,6 +48,18 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
 
 </details>
 
+### Image generation
+
+The result depends on how well your model generates images. We recommend **Codex or Antigravity** with reference-image editing enabled.
+
+If your agent’s model cannot generate images, you’ll need to prepare them yourself. After installing the skill, ask your agent for the [built-in image prompts](skills/real-closet/references/image-prompts.md).
+
+```text
+Give me the real-closet prompts for preparing garment images.
+```
+
+Copy the prompt into another image generator and provide the original garment photo as a reference. Generate one transparent PNG per garment with both front and side views. Send the finished images back to your agent in order to build the wardrobe.
+
 ## Hang your own clothes
 
 | Occasion | Try asking your agent |
@@ -63,7 +73,8 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
 | Your setup | What to send | What you’ll see |
 | --- | --- | --- |
 | Codex or Antigravity with reference-image editing | One clear photo per item, worn, laid flat, hanging or in a product shot | Your agent creates front and angled views using its image tool |
-| Other agents or no reference editor | A full front flat lay of each item, preferably a transparent PNG | The page simulates a turn from one image, with less detail in profile |
+| Separate image generator | One transparent PNG per item with the front on the left and the side view on the right | Both views appear in your wardrobe |
+| Flat lays only | A full front flat lay of each item, preferably a transparent PNG | The page simulates a turn from one image, with less detail in profile |
 | Just browsing | [Open the demo](https://jiaranbb.github.io/real-closet/) | No installation or photos required |
 
 Your agent needs local file access and Node.js 20 or later to build the page. No extra packages are required. You only need a browser to open the finished file. The wardrobe displays at up to 1024 × 768 pixels and scales down on smaller screens.
