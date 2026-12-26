@@ -34,6 +34,6 @@ If the user provides a custom title, add `--title "<user-provided title>"` befor
 
 ## Review and deliver
 
-Work through [each check](references/quality-check.md) in the matching `.checks.md` yourself. Skip only blocked or inapplicable checks. Run `node scripts/validate.mjs --report "$html"`. Resolve pending checks and disclose failures or skips. Keep the [MIT notice](LICENSE) in the HTML. Preserve the visible Jiaran and Real Closet watermark in both outputs and both clickable links in the page.
+Work through [each check](references/quality-check.md) in the matching `.checks.md` yourself. Skip only blocked or inapplicable checks. Run `node scripts/validate.mjs --report "$html"`. Resolve pending checks and disclose failures or skips. Keep the [license](LICENSE) and [artwork notice](assets/NOTICE.md) in the HTML. Personal use is free. Commercial use requires prior written permission from Jiaran (contact@aoao.ai). Preserve the visible Jiaran and Real Closet watermark in both outputs and both clickable links in the page.
 
 Link the local HTML and MP4 separately. Explain offline opening, click-to-rename, hover/swipe, arrows and Escape. Sharing the file shares embedded photos and any retained metadata.

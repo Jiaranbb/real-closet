@@ -69,6 +69,8 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
 
 ## 使用场景
 
+个人使用免费。新品推广、嵌入网店等商用场景需[事先取得授权](LICENSE)。
+
 | 场景 | 用法 |
 | --- | --- |
 | **个人总结** | 挑选今年或本季度最爱的 9 件单品，挂进同一个实景衣橱，回顾自己的穿衣偏好。 |
@@ -169,4 +171,6 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 许可
 
-项目代码采用 [MIT 许可](LICENSE)。示例贴图、空柜背景和演示视频的使用范围见[素材说明](assets/NOTICE.md)。
+**[个人使用免费，商用需授权](LICENSE)。** 如需商用，请[联系嘉然](mailto:contact@aoao.ai)取得书面授权。
+
+示例贴图、空柜背景和演示视频的使用范围见[素材说明](assets/NOTICE.md)。

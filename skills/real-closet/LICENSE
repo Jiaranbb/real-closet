@@ -1,21 +1,40 @@
-MIT License
-
+沉浸式实景衣橱（Real Closet）使用许可
 Copyright (c) 2026 Jiaran (Jiaranbb), original author of Real Closet
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+个人使用免费，商用需授权。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+你可以为个人非商业用途免费使用、复制和修改本项目的代码、Skill 和文档，
+制作并分享个人衣橱网页和视频。分享副本、修改版或生成的网页时，
+请保留版权声明、本许可和随附的素材说明。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+商用前请先取得作者的书面授权。商用包括将本项目、修改版或生成的
+衣橱网页和视频用于网店展示、商品推广或面向客户的收费服务。
+
+示例素材的具体使用范围见 assets/NOTICE.md。你提供的照片不受本许可约束。
+第三方材料适用各自的条款。先前版本已授予的权利不受本许可影响。
+除本许可明确授予的权利外，作者保留其他权利。
+在适用法律允许的范围内，本项目按现状提供，不作任何担保。
+
+商用授权请联系嘉然（Jiaran） · contact@aoao.ai
+
+Real Closet License
+
+Free for personal use. Commercial use requires prior authorization.
+
+You may use, copy and modify the code, skill and documentation free of charge
+for personal, noncommercial purposes. You may create and share personal
+wardrobe pages and videos for those purposes. When sharing copies, modified
+versions or generated pages, retain the copyright notice, this license and
+the accompanying artwork notice.
+
+Obtain prior written permission from the author for commercial use. This
+includes using the project, modified versions or generated wardrobe pages
+and videos in online stores, product promotions or paid client services.
+
+See assets/NOTICE.md for demo artwork terms. This license does not cover your
+own photos. Third-party materials remain subject to their own terms. Rights
+granted under earlier versions are unaffected. All rights not expressly
+granted are reserved. To the extent permitted by applicable law, the project
+is provided as is, without warranty.
+
+For commercial licensing, contact Jiaran at contact@aoao.ai.

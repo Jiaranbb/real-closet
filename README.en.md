@@ -69,6 +69,8 @@ Copy the prompt into another image generator and provide the original garment ph
 
 ## Use cases
 
+Personal use is free. Product promotions and online storefronts require [prior commercial authorization](LICENSE).
+
 | Use case | How to use it |
 | --- | --- |
 | **Personal recap** | Hang your nine favorite pieces from the year or quarter together to look back at your style. |
@@ -169,4 +171,6 @@ WeChat official account **嘉然学习笔记** · WeChat `evadebot` · [X @_jiar
 
 ## License
 
-The code is available under the [MIT License](LICENSE). See the [artwork terms](assets/NOTICE.md) for the demo textures, empty cabinet and video.
+**[Free for personal use. Commercial use requires prior authorization.](LICENSE)** [Contact Jiaran](mailto:contact@aoao.ai) for written permission.
+
+See the [artwork terms](assets/NOTICE.md) for the demo textures, empty cabinet and video.
